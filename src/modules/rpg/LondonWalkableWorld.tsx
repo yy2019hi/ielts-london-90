@@ -3,6 +3,7 @@ import { Sparkles, Hand, Keyboard } from 'lucide-react';
 import { STORY_CHAPTERS } from '../../data/story_quests';
 import { SIDE_CASES } from '../../data/shop_and_sides';
 import { drawChibiSprite, type SpriteKind } from '../../engine/sprites';
+import { mapJoystickDelta, mapPointerToCanvas } from '../../engine/viewport';
 import { useGameStore } from '../../store/useGameStore';
 import type { SideCase, StoryChapter } from '../../types/rpg';
 
@@ -396,9 +397,6 @@ export function LondonWalkableWorld({
 
       if (bgImgRef.current) {
         ctx.drawImage(bgImgRef.current, 0, 0, WORLD_W, WORLD_H);
-      } else {
-        ctx.fillStyle = '#0F172A';
-        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
       }
 
       // Subtle atmospheric dark vignette so sprites pop vividly
@@ -667,8 +665,7 @@ export function LondonWalkableWorld({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    const wx = ((e.clientX - rect.left) / rect.width) * WORLD_W;
-    const wy = ((e.clientY - rect.top) / rect.height) * WORLD_H;
+    const { x: wx, y: wy } = mapPointerToCanvas(e.clientX, e.clientY, rect, WORLD_W, WORLD_H);
 
     clickRippleRef.current = { x: wx, y: wy, timer: 0.55 };
 
@@ -704,9 +701,13 @@ export function LondonWalkableWorld({
 
   const handleJoyMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!joyOriginRef.current) return;
-    const dx = e.clientX - joyOriginRef.current.x;
-    const dy = e.clientY - joyOriginRef.current.y;
-    const maxR = 32;
+    const { dx, dy } = mapJoystickDelta(
+      e.clientX,
+      e.clientY,
+      joyOriginRef.current.x,
+      joyOriginRef.current.y
+    );
+    const maxR = 26;
     const dist = Math.hypot(dx, dy);
     const clamped = Math.min(dist, maxR);
     const ang = Math.atan2(dy, dx);
@@ -726,12 +727,17 @@ export function LondonWalkableWorld({
     <div className="relative rounded-3xl overflow-hidden border-2 border-amber-400/40 shadow-2xl bg-slate-950 select-none">
       {/* 60FPS Walkable Interactive London Canvas */}
       <div className="map-stage-box relative w-full aspect-[16/10] sm:aspect-[16/9]">
+        <img
+          src="./art/map_london.jpg"
+          alt="London Map"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        />
         <canvas
           ref={canvasRef}
           width={WORLD_W}
           height={WORLD_H}
           onPointerDown={handleCanvasPointerDown}
-          className="w-full h-full block cursor-pointer touch-none"
+          className="relative z-[1] w-full h-full block cursor-pointer touch-none"
         />
 
         {/* Top-Left Live Control Guide */}
@@ -756,12 +762,12 @@ export function LondonWalkableWorld({
           onPointerMove={handleJoyMove}
           onPointerUp={handleJoyEnd}
           onPointerCancel={handleJoyEnd}
-          className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 w-24 h-24 rounded-full bg-slate-950/55 border-2 border-white/25 backdrop-blur-sm flex items-center justify-center touch-none cursor-grab active:cursor-grabbing"
+          className="absolute bottom-2.5 left-2.5 sm:bottom-4 sm:left-4 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-slate-950/55 border-2 border-white/25 backdrop-blur-sm flex items-center justify-center touch-none cursor-grab active:cursor-grabbing"
           title="拖动虚拟摇杆控制主角移动"
         >
           <div
             style={{ transform: `translate(${joyKnob.x}px, ${joyKnob.y}px)` }}
-            className={`w-10 h-10 rounded-full border-2 shadow-lg transition-colors ${
+            className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full border-2 shadow-lg transition-colors ${
               joyKnob.active
                 ? 'bg-amber-400 border-white'
                 : 'bg-white/25 border-amber-300/70'

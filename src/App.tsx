@@ -87,11 +87,28 @@ export default function App() {
     h: typeof window !== 'undefined' ? window.innerHeight : 800,
   }));
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [forcedLandscape, setForcedLandscape] = useState(false);
   const [dismissPortraitTip, setDismissPortraitTip] = useState(false);
   const [landscapeToast, setLandscapeToast] = useState<string | null>(null);
 
-  const isPhoneLandscape = viewport.w > viewport.h && viewport.h <= 540;
-  const isPhonePortrait = viewport.h > viewport.w && viewport.w < 820;
+  const isNativePhoneLandscape = viewport.w > viewport.h && viewport.h <= 540;
+  const isPhoneLandscape = forcedLandscape || isNativePhoneLandscape;
+  const isPhonePortrait = !forcedLandscape && viewport.h > viewport.w && viewport.w < 820;
+
+  // Sync forced-landscape flag to <html data-forced-landscape="1"> for rotated touch coordinate math & CSS
+  useEffect(() => {
+    document.documentElement.dataset.forcedLandscape = forcedLandscape ? '1' : '0';
+    return () => {
+      document.documentElement.dataset.forcedLandscape = '0';
+    };
+  }, [forcedLandscape]);
+
+  // If user physically tilts phone to native landscape, disable CSS 90deg rotation so it never double-rotates!
+  useEffect(() => {
+    if (forcedLandscape && viewport.w > viewport.h) {
+      setForcedLandscape(false);
+    }
+  }, [forcedLandscape, viewport.w, viewport.h]);
 
   const cursedCount = Object.values(records).filter((r) => r.isCursed).length;
   const showingPrologue = !prologueSeen || replayingPrologue;
@@ -158,17 +175,26 @@ export default function App() {
   }, [speechRate, setSpeechRate]);
 
   const toggleLandscapeFullscreen = useCallback(async () => {
-    try {
+    // If already in forced landscape or fullscreen, exit back to normal view cleanly
+    if (forcedLandscape || document.fullscreenElement) {
+      setForcedLandscape(false);
       if (document.fullscreenElement) {
-        await document.exitFullscreen();
         try {
-          (screen.orientation as unknown as { unlock?: () => void })?.unlock?.();
+          await document.exitFullscreen();
         } catch {
           // ignore
         }
-        return;
       }
+      try {
+        (screen.orientation as unknown as { unlock?: () => void })?.unlock?.();
+      } catch {
+        // ignore
+      }
+      return;
+    }
 
+    // Try native browser fullscreen + hardware landscape lock first
+    try {
       const root = document.documentElement as HTMLElement & {
         webkitRequestFullscreen?: () => Promise<void>;
       };
@@ -177,31 +203,33 @@ export default function App() {
       } else if (root.webkitRequestFullscreen) {
         await root.webkitRequestFullscreen();
       }
+    } catch {
+      // ignore if browser blocks fullscreen (e.g. iOS Safari)
+    }
 
-      let locked = false;
-      try {
-        const ori = screen.orientation as unknown as { lock?: (m: string) => Promise<void> };
-        if (ori?.lock) {
-          await ori.lock('landscape');
-          locked = true;
-        }
-      } catch {
-        locked = false;
-      }
-
-      if (!locked && window.innerHeight > window.innerWidth) {
-        setLandscapeToast(
-          '📱 已请求全屏！如屏幕未自动旋转，请关闭手机「竖屏锁定」并将手机横过来拿，画面会自动进入掌机横屏模式！'
-        );
-        setTimeout(() => setLandscapeToast(null), 5500);
+    let nativeLocked = false;
+    try {
+      const ori = screen.orientation as unknown as { lock?: (m: string) => Promise<void> };
+      if (ori?.lock) {
+        await ori.lock('landscape');
+        nativeLocked = true;
       }
     } catch {
-      setLandscapeToast(
-        '📱 当前浏览器限制自动横屏（如 iPhone Safari/微信）：请关闭手机控制中心的「竖屏锁定」并横握手机，界面会自动适配掌机横屏！'
-      );
-      setTimeout(() => setLandscapeToast(null), 6000);
+      nativeLocked = false;
     }
-  }, []);
+
+    // If screen is still vertical (e.g. phone Rotation Lock is ON or iPhone Safari),
+    // immediately activate True 90-Degree Forced Landscape Mode!
+    window.setTimeout(() => {
+      if (!nativeLocked && window.innerHeight > window.innerWidth) {
+        setForcedLandscape(true);
+        setLandscapeToast('🎮 已切换强力横屏掌机模式！横握手机即可畅玩，点左侧「竖屏」可随时退出');
+        setTimeout(() => setLandscapeToast(null), 3500);
+      } else if (window.innerHeight > window.innerWidth) {
+        setForcedLandscape(true);
+      }
+    }, 150);
+  }, [forcedLandscape]);
 
   const navItems: {
     key: NavTab;
@@ -346,7 +374,13 @@ export default function App() {
   const formattedSpeed = `${speechRate.toFixed(2).replace(/\.00$/, '.0')}x`;
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-slate-100 flex flex-col lg:flex-row">
+    <div
+      className={
+        forcedLandscape
+          ? 'forced-landscape-shell text-slate-100 flex flex-row'
+          : 'min-h-screen bg-[#0B1120] text-slate-100 flex flex-col lg:flex-row'
+      }
+    >
       {/* 1. Desktop Full Sidebar (only >= 1024px and tall screens, never crowds phone landscape!) */}
       {!isPhoneLandscape && (
         <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-slate-950/95 border-r border-amber-400/15 p-5 justify-between z-20 overflow-y-auto">
@@ -487,9 +521,13 @@ export default function App() {
         </aside>
       )}
 
-      {/* 2. Phone Handheld Console Slim Left Rail (auto-activates in Landscape on phones!) */}
+      {/* 2. Phone Handheld Console Slim Left Rail (auto-activates in Native OR Forced Landscape!) */}
       {isPhoneLandscape && (
-        <aside className="fixed inset-y-0 left-0 w-16 bg-slate-950/96 border-r border-amber-400/25 z-40 flex flex-col items-center justify-between py-2 px-1 overflow-y-auto">
+        <aside
+          className={`${
+            forcedLandscape ? 'sticky top-0 h-full shrink-0' : 'fixed inset-y-0 left-0'
+          } w-16 bg-slate-950/96 border-r border-amber-400/25 z-40 flex flex-col items-center justify-between py-2 px-1 overflow-y-auto`}
+        >
           <div className="flex flex-col items-center gap-1 w-full">
             {navItems.slice(0, 7).map((item) => {
               const Icon = item.icon;
@@ -524,10 +562,15 @@ export default function App() {
             <button
               type="button"
               onClick={toggleLandscapeFullscreen}
-              className="w-full py-1.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center"
-              title="全屏/退出全屏"
+              className="w-full py-1.5 rounded-lg bg-amber-400/25 border border-amber-400/55 text-amber-200 flex flex-col items-center justify-center gap-0.5 text-[9px] font-black"
+              title="退出横屏返回竖屏"
             >
-              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              {forcedLandscape || isFullscreen ? (
+                <Minimize2 className="w-3.5 h-3.5" />
+              ) : (
+                <Maximize2 className="w-3.5 h-3.5" />
+              )}
+              <span>{forcedLandscape ? '竖屏' : isFullscreen ? '退全屏' : '全屏'}</span>
             </button>
           </div>
         </aside>
@@ -629,7 +672,9 @@ export default function App() {
       {/* Main Content Stage */}
       <main
         className={`flex-1 w-full mx-auto ${
-          isPhoneLandscape
+          forcedLandscape
+            ? 'px-2 py-2 max-w-none overflow-y-auto'
+            : isPhoneLandscape
             ? 'pl-16 pr-2 py-2 max-w-none'
             : 'lg:ml-64 px-3 sm:px-6 lg:px-8 py-3 sm:py-6 pb-24 lg:pb-10 max-w-6xl'
         }`}

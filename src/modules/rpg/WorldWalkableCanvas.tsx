@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { Hand, Keyboard, Sparkles, Compass } from 'lucide-react';
 import { EMBERVALE_CHAPTERS, CLOUDPEAK_CHAPTERS } from '../../data/multiverse_worlds';
 import { drawChibiSprite, type SpriteKind } from '../../engine/sprites';
+import { mapJoystickDelta, mapPointerToCanvas } from '../../engine/viewport';
 import { getWeaponById } from '../../data/weapons';
 import { useGameStore } from '../../store/useGameStore';
 import type { StoryChapter } from '../../types/rpg';
@@ -487,9 +488,6 @@ export function WorldWalkableCanvas({
       ctx.clearRect(0, 0, WORLD_W, WORLD_H);
       if (bgImgRef.current) {
         ctx.drawImage(bgImgRef.current, 0, 0, WORLD_W, WORLD_H);
-      } else {
-        ctx.fillStyle = worldId === 'embervale' ? '#291D16' : '#1E293B';
-        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
       }
 
       // Ambient world particles (warm ember sparks for Embervale, falling autumn ginkgo leaves for Cloudpeak!)
@@ -645,8 +643,7 @@ export function WorldWalkableCanvas({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    const wx = ((e.clientX - rect.left) / rect.width) * WORLD_W;
-    const wy = ((e.clientY - rect.top) / rect.height) * WORLD_H;
+    const { x: wx, y: wy } = mapPointerToCanvas(e.clientX, e.clientY, rect, WORLD_W, WORLD_H);
     const clampedY = Math.max(minY, Math.min(maxY, wy));
     rippleRef.current = { x: wx, y: clampedY, timer: 0.5 };
 
@@ -672,12 +669,17 @@ export function WorldWalkableCanvas({
     <div className="space-y-3">
       <div className="relative rounded-3xl overflow-hidden border-2 border-amber-400/40 shadow-2xl bg-slate-950 select-none">
         <div className="map-stage-box relative w-full aspect-[16/10] sm:aspect-[16/9]">
+          <img
+            src={mapBgPath}
+            alt={worldId}
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          />
           <canvas
             ref={canvasRef}
             width={WORLD_W}
             height={WORLD_H}
             onPointerDown={handlePointerDown}
-            className="w-full h-full block cursor-pointer touch-none"
+            className="relative z-[1] w-full h-full block cursor-pointer touch-none"
           />
 
           {/* Top-Left World Badge */}
@@ -722,9 +724,13 @@ export function WorldWalkableCanvas({
             }}
             onPointerMove={(e) => {
               if (!joyOriginRef.current) return;
-              const dx = e.clientX - joyOriginRef.current.x;
-              const dy = e.clientY - joyOriginRef.current.y;
-              const maxR = 32;
+              const { dx, dy } = mapJoystickDelta(
+                e.clientX,
+                e.clientY,
+                joyOriginRef.current.x,
+                joyOriginRef.current.y
+              );
+              const maxR = 26;
               const clamped = Math.min(Math.hypot(dx, dy), maxR);
               const ang = Math.atan2(dy, dx);
               const kx = Math.cos(ang) * clamped;
@@ -737,11 +743,11 @@ export function WorldWalkableCanvas({
               joyVecRef.current = { x: 0, y: 0 };
               setJoyKnob({ x: 0, y: 0, active: false });
             }}
-            className="absolute bottom-3 left-3 z-20 w-24 h-24 rounded-full bg-slate-950/55 border-2 border-white/25 backdrop-blur-sm flex items-center justify-center touch-none cursor-grab"
+            className="absolute bottom-2.5 left-2.5 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-slate-950/55 border-2 border-white/25 backdrop-blur-sm flex items-center justify-center touch-none cursor-grab"
           >
             <div
               style={{ transform: `translate(${joyKnob.x}px, ${joyKnob.y}px)` }}
-              className={`w-10 h-10 rounded-full border-2 shadow-lg ${
+              className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full border-2 shadow-lg ${
                 joyKnob.active ? 'bg-amber-400 border-white' : 'bg-white/25 border-amber-300/70'
               }`}
             />

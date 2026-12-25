@@ -7,6 +7,7 @@ import {
 } from '../../data/lexiconLoader';
 import { getWeaponById } from '../../data/weapons';
 import { drawChibiSprite, type SpriteKind } from '../../engine/sprites';
+import { mapJoystickDelta, mapPointerToCanvas } from '../../engine/viewport';
 import { useGameStore } from '../../store/useGameStore';
 import { VocabHuntBattle, type VocabDrillMode } from './battles/VocabHuntBattle';
 
@@ -372,9 +373,6 @@ export function WildernessWordMap({ onOpenLexicon }: WildernessWordMapProps = {}
       ctx.clearRect(0, 0, WORLD_W, WORLD_H);
       if (bgImgRef.current) {
         ctx.drawImage(bgImgRef.current, 0, 0, WORLD_W, WORLD_H);
-      } else {
-        ctx.fillStyle = '#0B1120';
-        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
       }
 
       // Subtle glowing fireflies across the wilderness
@@ -495,8 +493,7 @@ export function WildernessWordMap({ onOpenLexicon }: WildernessWordMapProps = {}
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    const wx = ((e.clientX - rect.left) / rect.width) * WORLD_W;
-    const wy = ((e.clientY - rect.top) / rect.height) * WORLD_H;
+    const { x: wx, y: wy } = mapPointerToCanvas(e.clientX, e.clientY, rect, WORLD_W, WORLD_H);
     rippleRef.current = { x: wx, y: wy, timer: 0.5 };
 
     const hitMob = mobsRef.current.find(
@@ -660,12 +657,17 @@ export function WildernessWordMap({ onOpenLexicon }: WildernessWordMapProps = {}
       {/* 60FPS Walkable 4-Biome Wilderness Canvas */}
       <div className="relative rounded-3xl overflow-hidden border-2 border-emerald-400/35 shadow-2xl bg-slate-950 select-none">
         <div className="map-stage-box relative w-full aspect-[16/10] sm:aspect-[16/9]">
+          <img
+            src="./art/map_wilderness.jpg"
+            alt="Wilderness Map"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          />
           <canvas
             ref={canvasRef}
             width={WORLD_W}
             height={WORLD_H}
             onPointerDown={handleCanvasPointer}
-            className="w-full h-full block cursor-pointer touch-none"
+            className="relative z-[1] w-full h-full block cursor-pointer touch-none"
           />
 
           {/* Live Biome Banner Top-Left */}
@@ -687,9 +689,13 @@ export function WildernessWordMap({ onOpenLexicon }: WildernessWordMapProps = {}
             }}
             onPointerMove={(e) => {
               if (!joyOriginRef.current) return;
-              const dx = e.clientX - joyOriginRef.current.x;
-              const dy = e.clientY - joyOriginRef.current.y;
-              const maxR = 32;
+              const { dx, dy } = mapJoystickDelta(
+                e.clientX,
+                e.clientY,
+                joyOriginRef.current.x,
+                joyOriginRef.current.y
+              );
+              const maxR = 26;
               const clamped = Math.min(Math.hypot(dx, dy), maxR);
               const ang = Math.atan2(dy, dx);
               const kx = Math.cos(ang) * clamped;
@@ -702,11 +708,11 @@ export function WildernessWordMap({ onOpenLexicon }: WildernessWordMapProps = {}
               joyVecRef.current = { x: 0, y: 0 };
               setJoyKnob({ x: 0, y: 0, active: false });
             }}
-            className="absolute bottom-3 left-3 z-20 w-24 h-24 rounded-full bg-slate-950/55 border-2 border-white/25 backdrop-blur-sm flex items-center justify-center touch-none cursor-grab"
+            className="absolute bottom-2.5 left-2.5 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-slate-950/55 border-2 border-white/25 backdrop-blur-sm flex items-center justify-center touch-none cursor-grab"
           >
             <div
               style={{ transform: `translate(${joyKnob.x}px, ${joyKnob.y}px)` }}
-              className={`w-10 h-10 rounded-full border-2 shadow-lg ${
+              className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full border-2 shadow-lg ${
                 joyKnob.active ? 'bg-emerald-400 border-white' : 'bg-white/25 border-emerald-300/70'
               }`}
             />

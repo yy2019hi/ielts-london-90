@@ -23,7 +23,52 @@
   }
 }
 
-/* Handheld Console Landscape Mode for Phones (e.g. 844x390 / 915x412) */
+/* True 90-degree Forced Landscape Stage (works even when phone Rotation Lock is ON!) */
+html[data-forced-landscape='1'],
+html[data-forced-landscape='1'] body {
+  overflow: hidden;
+  width: 100vw;
+  height: 100dvh;
+  background-color: #0B1120;
+}
+
+.forced-landscape-shell {
+  position: fixed;
+  top: 0;
+  left: 100vw;
+  width: 100dvh;
+  height: 100vw;
+  transform: rotate(90deg);
+  transform-origin: top left;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #0B1120;
+  z-index: 40;
+}
+
+/* Compact Console Fit: applies to BOTH native phone landscape AND forced 90deg landscape */
+html[data-forced-landscape='1'] .vn-stage {
+  min-height: calc(100vw - 14px) !important;
+  max-height: calc(100vw - 14px) !important;
+}
+html[data-forced-landscape='1'] .vn-portrait {
+  width: 88px !important;
+}
+html[data-forced-landscape='1'] .vn-dialogue-box {
+  padding: 0.55rem 0.85rem !important;
+}
+html[data-forced-landscape='1'] .vn-dialogue-box p {
+  font-size: 0.85rem !important;
+  line-height: 1.35 !important;
+  min-height: auto !important;
+}
+html[data-forced-landscape='1'] .map-stage-box {
+  max-height: calc(100vw - 16px);
+  max-width: calc((100vw - 16px) * 16 / 9);
+  margin-left: auto;
+  margin-right: auto;
+}
+
 @media (orientation: landscape) and (max-height: 540px) {
   .vn-stage {
     min-height: calc(100dvh - 16px) !important;
