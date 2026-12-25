@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #0B1120;
+    color: #F8FAFC;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  }
+  .card-base {
+    @apply bg-surface border border-gray-200/90 rounded-2xl shadow-card transition-all duration-150;
+  }
+  .kbd-pill {
+    @apply hidden sm:inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-[11px] font-semibold text-gray-500 bg-gray-100 border border-gray-200 rounded-md;
+  }
+}

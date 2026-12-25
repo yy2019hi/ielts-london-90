@@ -1,0 +1,46 @@
+{
+  "totalWords": 6027,
+  "totalPhrases": 400,
+  "cet6OverlapCount": 1431,
+  "ieltsExclusiveCount": 4596,
+  "bookCounts": {
+    "flagship_75": 57,
+    "reading_paraphrase": 4930,
+    "ielts_exclusive": 4596,
+    "academic_awl": 570,
+    "listening_spelling": 996,
+    "ielts_core": 46
+  },
+  "topicCounts": {
+    "Environment": 94,
+    "Urbanisation": 58,
+    "Technology": 100,
+    "Health": 175,
+    "Education": 136,
+    "Economics": 170,
+    "Research": 94,
+    "General": 5200
+  },
+  "sources": [
+    {
+      "name": "Band 7.5+ 精讲王牌词 (内置)",
+      "count": 57,
+      "note": "含人工精编考场避坑、学术例句及英/澳双口音神经语音 MP3"
+    },
+    {
+      "name": "kajweb/dict — IELTS_3 & IELTSluan_2 (开源雅思核心全库)",
+      "count": 5254,
+      "note": "含英式音标、官方释义、同义词、搭配短语及双语例句"
+    },
+    {
+      "name": "Coxhead Academic Word List (AWL 学术核心 570 词)",
+      "count": 570,
+      "note": "国际公认雅思写作与学术阅读高分核心词表"
+    },
+    {
+      "name": "雅思听力高频场景拼写词库 (qwerty-learner 开源)",
+      "count": 996,
+      "note": "专攻雅思听力 Part 1–4 易错拼写词"
+    }
+  ]
+}

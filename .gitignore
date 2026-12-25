@@ -1,0 +1,18 @@
+# Dependencies & Build Artifacts
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Raw downloaded third-party dictionaries (already compiled into public/data/)
+scripts/raw_dict/
+
+# Private personal study data (never commit copyrighted personal imports!)
+private_data/
+
+# Local OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local

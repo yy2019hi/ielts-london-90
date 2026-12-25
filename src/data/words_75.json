@@ -1,0 +1,1085 @@
+[
+  {
+    "id": "w_exacerbate",
+    "word": "exacerbate",
+    "band": 7.5,
+    "ipaUk": "/ɪɡˈzæs.ə.beɪt/",
+    "pos": "v.",
+    "meaningZh": "使恶化，加剧（问题、危机）",
+    "basicEquivalent": "make worse",
+    "synonymsIelts": ["aggravate", "worsen", "compound"],
+    "distractors": ["alleviate", "mitigate", "facilitate"],
+    "collocations": [
+      { "phrase": "exacerbate the crisis", "zh": "加剧危机" },
+      { "phrase": "exacerbate social inequality", "zh": "加剧社会不平等" }
+    ],
+    "exampleEn": "Prolonged drought could severely exacerbate food shortages across the region.",
+    "exampleZh": "长期干旱可能会严重加剧该地区的粮食短缺。",
+    "trapTipZh": "只能接负面事物（crisis/shortage/tension），不能说 exacerbate someone's mood；反义高频考词是 alleviate / mitigate。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_mitigate",
+    "word": "mitigate",
+    "band": 7.5,
+    "ipaUk": "/ˈmɪt.ɪ.ɡeɪt/",
+    "pos": "v.",
+    "meaningZh": "减轻，缓和（风险、危害、影响）",
+    "basicEquivalent": "make less harmful",
+    "synonymsIelts": ["alleviate", "cushion", "lessen"],
+    "distractors": ["exacerbate", "trigger", "provoke"],
+    "collocations": [
+      { "phrase": "mitigate adverse impacts", "zh": "减轻不利影响" },
+      { "phrase": "mitigate climate risks", "zh": "缓和气候风险" }
+    ],
+    "exampleEn": "Coastal wetlands help mitigate the destructive effects of storm surges.",
+    "exampleZh": "滨海湿地有助于减轻风暴潮带来的破坏性影响。",
+    "trapTipZh": "雅思听力 Part 4 和阅读高频同义替换：reduce the damage = mitigate the impact。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_alleviate",
+    "word": "alleviate",
+    "band": 7.5,
+    "ipaUk": "/əˈliː.vi.eɪt/",
+    "pos": "v.",
+    "meaningZh": "缓解，减轻（痛苦、贫困、拥堵）",
+    "basicEquivalent": "ease / relieve",
+    "synonymsIelts": ["ease", "relieve", "mitigate"],
+    "distractors": ["intensify", "aggravate", "deteriorate"],
+    "collocations": [
+      { "phrase": "alleviate poverty", "zh": "缓解贫困" },
+      { "phrase": "alleviate traffic congestion", "zh": "缓解交通拥堵" }
+    ],
+    "exampleEn": "Expanding underground rail lines is expected to alleviate chronic urban congestion.",
+    "exampleZh": "扩建地铁线路预计将缓解长期的城市交通拥堵。",
+    "trapTipZh": "与 mitigate 近义，但 alleviate 更常接 poverty / pain / congestion / burden。",
+    "topic": "Urbanisation"
+  },
+  {
+    "id": "w_ubiquitous",
+    "word": "ubiquitous",
+    "band": 8.0,
+    "ipaUk": "/juːˈbɪk.wɪ.təs/",
+    "pos": "adj.",
+    "meaningZh": "无处不在的，随处可见的",
+    "basicEquivalent": "everywhere / very common",
+    "synonymsIelts": ["omnipresent", "pervasive", "widespread"],
+    "distractors": ["scarce", "obsolete", "negligible"],
+    "collocations": [
+      { "phrase": "become ubiquitous", "zh": "变得无处不在" },
+      { "phrase": "ubiquitous surveillance", "zh": "无处不在的监控" }
+    ],
+    "exampleEn": "Contactless payment terminals have become virtually ubiquitous in London.",
+    "exampleZh": "非接触式支付终端在伦敦几乎已经无处不在。",
+    "trapTipZh": "阅读中常与 seen everywhere / found across every sector 构成同义替换。",
+    "topic": "Technology"
+  },
+  {
+    "id": "w_detrimental",
+    "word": "detrimental",
+    "band": 7.5,
+    "ipaUk": "/ˌdet.rɪˈmen.təl/",
+    "pos": "adj.",
+    "meaningZh": "有害的，不利的",
+    "basicEquivalent": "harmful / bad",
+    "synonymsIelts": ["adverse", "damaging", "deleterious"],
+    "distractors": ["beneficial", "conducive", "viable"],
+    "collocations": [
+      { "phrase": "be detrimental to health", "zh": "对健康有害" },
+      { "phrase": "a detrimental effect", "zh": "不利影响" }
+    ],
+    "exampleEn": "Excessive screen exposure before bedtime is proven to be detrimental to sleep quality.",
+    "exampleZh": "睡前过度接触电子屏幕已被证实对睡眠质量有害。",
+    "trapTipZh": "固定介词搭配是 be detrimental TO sth，切忌误用 for。",
+    "topic": "Health"
+  },
+  {
+    "id": "w_conducive",
+    "word": "conducive",
+    "band": 7.5,
+    "ipaUk": "/kənˈdʒuː.sɪv/",
+    "pos": "adj.",
+    "meaningZh": "有助于……的，有利于……的",
+    "basicEquivalent": "helpful for / good for",
+    "synonymsIelts": ["favourable", "beneficial", "instrumental"],
+    "distractors": ["detrimental", "hostile", "redundant"],
+    "collocations": [
+      { "phrase": "conducive to learning", "zh": "有利于学习" },
+      { "phrase": "a conducive environment", "zh": "有利的环境" }
+    ],
+    "exampleEn": "Natural daylight and quiet alcoves create an atmosphere conducive to deep study.",
+    "exampleZh": "自然采光和安静的隔间营造了有利于深度自习的氛围。",
+    "trapTipZh": "同样固定搭配介词 TO：be conducive to + 名词/动名词。",
+    "topic": "Education"
+  },
+  {
+    "id": "w_curb",
+    "word": "curb",
+    "band": 7.5,
+    "ipaUk": "/kɜːb/",
+    "pos": "v.",
+    "meaningZh": "抑制，控制，约束（增长、排放、行为）",
+    "basicEquivalent": "control / limit",
+    "synonymsIelts": ["restrain", "check", "rein in"],
+    "distractors": ["foster", "stimulate", "accelerate"],
+    "collocations": [
+      { "phrase": "curb carbon emissions", "zh": "控制碳排放" },
+      { "phrase": "curb inflation", "zh": "抑制通货膨胀" }
+    ],
+    "exampleEn": "Policymakers introduced tighter fuel standards to curb greenhouse gas emissions.",
+    "exampleZh": "政策制定者出台了更严格的燃油标准以控制温室气体排放。",
+    "trapTipZh": "英音中 kerb（路缘石）与动词 curb（抑制）同音，听力注意语境区分。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_precipitate",
+    "word": "precipitate",
+    "band": 8.0,
+    "ipaUk": "/prɪˈsɪp.ɪ.teɪt/",
+    "pos": "v.",
+    "meaningZh": "突然引发，加速导致（危机、变化）",
+    "basicEquivalent": "suddenly cause",
+    "synonymsIelts": ["trigger", "spark", "hasten"],
+    "distractors": ["avert", "postpone", "subside"],
+    "collocations": [
+      { "phrase": "precipitate a downturn", "zh": "引发经济衰退" },
+      { "phrase": "precipitate a crisis", "zh": "触发危机" }
+    ],
+    "exampleEn": "The sudden collapse of a major lender threatened to precipitate a wider financial panic.",
+    "exampleZh": "一家大型放贷机构的突然倒闭恐将引发更大范围的金融恐慌。",
+    "trapTipZh": "作动词强调“突然而迅速地引发不良后果”；作名词 precipitation 在听力环境篇指“降水量”。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_viable",
+    "word": "viable",
+    "band": 7.5,
+    "ipaUk": "/ˈvaɪ.ə.bəl/",
+    "pos": "adj.",
+    "meaningZh": "可行的，切实能成功的",
+    "basicEquivalent": "practical / workable",
+    "synonymsIelts": ["feasible", "workable", "tenable"],
+    "distractors": ["futile", "obsolete", "erratic"],
+    "collocations": [
+      { "phrase": "a viable alternative", "zh": "切实可行的替代方案" },
+      { "phrase": "economically viable", "zh": "在经济上可行" }
+    ],
+    "exampleEn": "Battery storage has finally made solar power a commercially viable option.",
+    "exampleZh": "电池储能技术终于使太阳能成为商业上可行的选择。",
+    "trapTipZh": "阅读高频替换：can work in practice / realistic option = viable。",
+    "topic": "Technology"
+  },
+  {
+    "id": "w_obsolete",
+    "word": "obsolete",
+    "band": 7.5,
+    "ipaUk": "/ˌɒb.səlˈiːt/",
+    "pos": "adj.",
+    "meaningZh": "过时的，被淘汰的",
+    "basicEquivalent": "out of date / no longer used",
+    "synonymsIelts": ["outdated", "antiquated", "redundant"],
+    "distractors": ["cutting-edge", "viable", "prevalent"],
+    "collocations": [
+      { "phrase": "render sth obsolete", "zh": "使某物过时淘汰" },
+      { "phrase": "obsolete machinery", "zh": "老旧淘汰的机械" }
+    ],
+    "exampleEn": "Rapid advances in automation may render several routine clerical roles obsolete.",
+    "exampleZh": "自动化技术的飞速进步可能会使一些常规文书岗位被淘汰。",
+    "trapTipZh": "高频搭配 render + 名词 + obsolete，写作 Task 2 科技类直接提分。",
+    "topic": "Technology"
+  },
+  {
+    "id": "w_discrepancy",
+    "word": "discrepancy",
+    "band": 8.0,
+    "ipaUk": "/dɪˈskrep.ən.si/",
+    "pos": "n.",
+    "meaningZh": "差异，不符，出入（常指数据或说法之间）",
+    "basicEquivalent": "difference / mismatch",
+    "synonymsIelts": ["inconsistency", "divergence", "disparity"],
+    "distractors": ["consensus", "equilibrium", "correlation"],
+    "collocations": [
+      { "phrase": "a glaring discrepancy", "zh": "明显的出入" },
+      { "phrase": "discrepancy between figures", "zh": "数据之间的差异" }
+    ],
+    "exampleEn": "Auditors noticed a sharp discrepancy between the reported revenue and bank deposits.",
+    "exampleZh": "审计人员发现申报收入与银行存款之间存在明显出入。",
+    "trapTipZh": "雅思听力 Part 3/4 极爱考：do not match / figures differ = discrepancy。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_disparity",
+    "word": "disparity",
+    "band": 7.5,
+    "ipaUk": "/dɪˈspær.ə.ti/",
+    "pos": "n.",
+    "meaningZh": "（不公平的）差距，悬殊",
+    "basicEquivalent": "unfair gap / inequality",
+    "synonymsIelts": ["inequality", "imbalance", "gulf"],
+    "distractors": ["parity", "uniformity", "cohesion"],
+    "collocations": [
+      { "phrase": "income disparity", "zh": "收入差距" },
+      { "phrase": "bridge the disparity", "zh": "缩小差距" }
+    ],
+    "exampleEn": "Remote schooling briefly widened the digital disparity between urban and rural pupils.",
+    "exampleZh": "线上教学曾一度拉大了城乡学生之间的数字鸿沟。",
+    "trapTipZh": "区分 discrepancy（数据/陈述不一致）与 disparity（资源/收入/机会的不平等悬殊）。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_corroborate",
+    "word": "corroborate",
+    "band": 8.0,
+    "ipaUk": "/kəˈrɒb.ə.reɪt/",
+    "pos": "v.",
+    "meaningZh": "证实，佐证（理论、证词、发现）",
+    "basicEquivalent": "confirm with evidence",
+    "synonymsIelts": ["substantiate", "verify", "validate"],
+    "distractors": ["refute", "contradict", "undermine"],
+    "collocations": [
+      { "phrase": "corroborate the findings", "zh": "佐证研究发现" },
+      { "phrase": "corroborating evidence", "zh": "佐证材料" }
+    ],
+    "exampleEn": "Ice-core samples from Antarctica corroborate earlier models of atmospheric warming.",
+    "exampleZh": "南极冰芯样本佐证了早期的大气变暖模型。",
+    "trapTipZh": "阅读 T/F/NG 题极常见：support / back up a claim = corroborate / substantiate。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_refute",
+    "word": "refute",
+    "band": 7.5,
+    "ipaUk": "/rɪˈfjuːt/",
+    "pos": "v.",
+    "meaningZh": "驳倒，用证据证明……错误",
+    "basicEquivalent": "prove wrong",
+    "synonymsIelts": ["disprove", "rebut", "debunk"],
+    "distractors": ["corroborate", "endorse", "uphold"],
+    "collocations": [
+      { "phrase": "refute a hypothesis", "zh": "证伪一项假设" },
+      { "phrase": "refute an allegation", "zh": "反驳指控" }
+    ],
+    "exampleEn": "Subsequent clinical trials conclusively refuted the belief that the herb cured insomnia.",
+    "exampleZh": "随后的临床试验确凿地推翻了该草药能治愈失眠的说法。",
+    "trapTipZh": "注意区分 refute（拿证据驳倒）与 deny（单纯口头否认）。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_undermine",
+    "word": "undermine",
+    "band": 7.5,
+    "ipaUk": "/ˌʌn.dəˈmaɪn/",
+    "pos": "v.",
+    "meaningZh": "逐渐削弱，破坏（信心、权威、基础）",
+    "basicEquivalent": "weaken / damage gradually",
+    "synonymsIelts": ["erode", "weaken", "compromise"],
+    "distractors": ["bolster", "reinforce", "consolidate"],
+    "collocations": [
+      { "phrase": "undermine public trust", "zh": "削弱公众信任" },
+      { "phrase": "undermine the credibility", "zh": "损害可信度" }
+    ],
+    "exampleEn": "Frequent policy reversals can severely undermine investor confidence.",
+    "exampleZh": "频繁的政策反复会严重削弱投资者信心。",
+    "trapTipZh": "写作与阅读超级高频词，常与 erode / weaken / compromise 互换。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_bolster",
+    "word": "bolster",
+    "band": 8.0,
+    "ipaUk": "/ˈbəʊl.stər/",
+    "pos": "v.",
+    "meaningZh": "支持，加强，提振（信心、经济、论点）",
+    "basicEquivalent": "strengthen / boost",
+    "synonymsIelts": ["reinforce", "buttress", "boost"],
+    "distractors": ["undermine", "erode", "diminish"],
+    "collocations": [
+      { "phrase": "bolster the economy", "zh": "提振经济" },
+      { "phrase": "bolster an argument", "zh": "强化论点" }
+    ],
+    "exampleEn": "Targeted subsidies for green startups helped bolster regional employment.",
+    "exampleZh": "针对绿色初创企业的定向补贴有助于提振地区就业。",
+    "trapTipZh": "替代高频平庸词 improve / strengthen，让 7.5+ 表达更有力度。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_plummet",
+    "word": "plummet",
+    "band": 7.5,
+    "ipaUk": "/ˈplʌm.ɪt/",
+    "pos": "v.",
+    "meaningZh": "暴跌，骤降",
+    "basicEquivalent": "drop very sharply",
+    "synonymsIelts": ["plunge", "tumble", "nosedive"],
+    "distractors": ["soar", "surge", "fluctuate"],
+    "collocations": [
+      { "phrase": "plummet dramatically", "zh": "急剧暴跌" },
+      { "phrase": "sales plummeted", "zh": "销量骤降" }
+    ],
+    "exampleEn": "Newspaper print circulation plummeted by over half within a single decade.",
+    "exampleZh": "纸质报纸发行量在短短十年内骤降了一半以上。",
+    "trapTipZh": "小作文 Task 1 与听力图表题必备！本身已含“急剧”，可不加 sharply。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_surge",
+    "word": "surge",
+    "band": 7.0,
+    "ipaUk": "/sɜːdʒ/",
+    "pos": "v./n.",
+    "meaningZh": "激增，猛涨",
+    "basicEquivalent": "increase suddenly",
+    "synonymsIelts": ["soar", "rocket", "spike"],
+    "distractors": ["plummet", "dwindle", "stagnate"],
+    "collocations": [
+      { "phrase": "a sudden surge in demand", "zh": "需求突然激增" },
+      { "phrase": "prices surged", "zh": "价格飙升" }
+    ],
+    "exampleEn": "Following the subsidy announcement, electric vehicle registrations surged across Europe.",
+    "exampleZh": "补贴政策公布后，欧洲各地的电动汽车注册量激增。",
+    "trapTipZh": "作名词常用 a surge IN + 事物，注意介词搭配。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_dwindle",
+    "word": "dwindle",
+    "band": 7.5,
+    "ipaUk": "/ˈdwɪn.dəl/",
+    "pos": "v.",
+    "meaningZh": "逐渐减少，萎缩，变小",
+    "basicEquivalent": "gradually shrink / decrease",
+    "synonymsIelts": ["diminish", "shrink", "wane"],
+    "distractors": ["proliferate", "escalate", "accumulate"],
+    "collocations": [
+      { "phrase": "dwindling resources", "zh": "日渐枯竭的资源" },
+      { "phrase": "dwindle away", "zh": "逐渐消失" }
+    ],
+    "exampleEn": "As freshwater reserves dwindle, desalination plants are gaining strategic importance.",
+    "exampleZh": "随着淡水储备日渐减少，海水淡化厂正获得重要战略地位。",
+    "trapTipZh": "区别于 plummet（断崖暴跌），dwindle 强调持续缓慢变少直至枯竭。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_proliferate",
+    "word": "proliferate",
+    "band": 8.0,
+    "ipaUk": "/prəˈlɪf.ər.eɪt/",
+    "pos": "v.",
+    "meaningZh": "激增，大量涌现，迅速蔓延",
+    "basicEquivalent": "multiply rapidly",
+    "synonymsIelts": ["mushroom", "multiply", "burgeon"],
+    "distractors": ["dwindle", "subside", "vanish"],
+    "collocations": [
+      { "phrase": "proliferate rapidly", "zh": "迅速蔓延/激增" },
+      { "phrase": "the proliferation of AI tools", "zh": "AI 工具的激增" }
+    ],
+    "exampleEn": "Short-form video platforms have proliferated at an unprecedented pace.",
+    "exampleZh": "短视频平台以前所未有的速度大量涌现。",
+    "trapTipZh": "不及物动词！不能说 proliferate something，只能说 X proliferates。",
+    "topic": "Technology"
+  },
+  {
+    "id": "w_unprecedented",
+    "word": "unprecedented",
+    "band": 7.5,
+    "ipaUk": "/ʌnˈpres.ɪ.den.tɪd/",
+    "pos": "adj.",
+    "meaningZh": "前所未有的，史无前例的",
+    "basicEquivalent": "never seen before",
+    "synonymsIelts": ["unparalleled", "unmatched", "novel"],
+    "distractors": ["conventional", "routine", "predictable"],
+    "collocations": [
+      { "phrase": "at an unprecedented pace", "zh": "以前所未有的速度" },
+      { "phrase": "unprecedented scale", "zh": "空前的规模" }
+    ],
+    "exampleEn": "Global ocean temperatures reached an unprecedented level during the summer survey.",
+    "exampleZh": "夏季观测期间，全球海洋温度达到了前所未有的水平。",
+    "trapTipZh": "注意拼写是 un-pre-ce-den-ted，发音重音在第二音节 /ˈpres/。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_stringent",
+    "word": "stringent",
+    "band": 7.5,
+    "ipaUk": "/ˈstrɪn.dʒənt/",
+    "pos": "adj.",
+    "meaningZh": "严格的，严苛的（法规、标准、审查）",
+    "basicEquivalent": "very strict",
+    "synonymsIelts": ["rigorous", "strict", "tight"],
+    "distractors": ["lenient", "lax", "arbitrary"],
+    "collocations": [
+      { "phrase": "stringent regulations", "zh": "严格的法规" },
+      { "phrase": "stringent safety standards", "zh": "严苛的安全标准" }
+    ],
+    "exampleEn": "Pharmaceutical firms must comply with stringent clinical testing protocols.",
+    "exampleZh": "制药企业必须遵守严苛的临床测试规程。",
+    "trapTipZh": "反义词 lenient / lax（宽松的）也是阅读判断题常见反义替换陷阱。",
+    "topic": "Health"
+  },
+  {
+    "id": "w_negligible",
+    "word": "negligible",
+    "band": 7.5,
+    "ipaUk": "/ˈneɡ.lɪ.dʒə.bəl/",
+    "pos": "adj.",
+    "meaningZh": "微不足道的，可忽略不计的",
+    "basicEquivalent": "too small to matter",
+    "synonymsIelts": ["insignificant", "marginal", "trivial"],
+    "distractors": ["substantial", "profound", "pronounced"],
+    "collocations": [
+      { "phrase": "a negligible impact", "zh": "微乎其微的影响" },
+      { "phrase": "statistically negligible", "zh": "在统计学上可忽略" }
+    ],
+    "exampleEn": "The minor temperature shift had a negligible effect on crop yields.",
+    "exampleZh": "轻微的温度波动对作物产量影响微乎其微。",
+    "trapTipZh": "阅读高频替换：almost no effect / barely noticeable = negligible。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_substantial",
+    "word": "substantial",
+    "band": 7.0,
+    "ipaUk": "/səbˈstæn.ʃəl/",
+    "pos": "adj.",
+    "meaningZh": "大量的，可观的，实质性的",
+    "basicEquivalent": "large / considerable",
+    "synonymsIelts": ["considerable", "significant", "sizeable"],
+    "distractors": ["negligible", "meagre", "nominal"],
+    "collocations": [
+      { "phrase": "substantial investment", "zh": "可观的投资" },
+      { "phrase": "a substantial proportion", "zh": "相当大的比例" }
+    ],
+    "exampleEn": "Modernising the railway network requires substantial long-term capital.",
+    "exampleZh": "铁路网现代化改造需要可观的长期资本投入。",
+    "trapTipZh": "写作彻底告别 very big / a lot of，首选 substantial / considerable。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_prone",
+    "word": "prone",
+    "band": 7.0,
+    "ipaUk": "/prəʊn/",
+    "pos": "adj.",
+    "meaningZh": "易于遭受……的，有……倾向的（多指不良情况）",
+    "basicEquivalent": "likely to suffer from",
+    "synonymsIelts": ["susceptible", "vulnerable", "liable"],
+    "distractors": ["immune", "resilient", "averse"],
+    "collocations": [
+      { "phrase": "prone to error", "zh": "容易出错" },
+      { "phrase": "drought-prone regions", "zh": "易旱地区" }
+    ],
+    "exampleEn": "Low-lying deltas are particularly prone to seasonal flooding.",
+    "exampleZh": "低洼三角洲地区特别容易遭受季节性洪涝。",
+    "trapTipZh": "固定结构 be prone to + 名词/动名词（注意这里的 to 是介词！）。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_resilient",
+    "word": "resilient",
+    "band": 7.5,
+    "ipaUk": "/rɪˈzɪl.jənt/",
+    "pos": "adj.",
+    "meaningZh": "有韧性的，能迅速恢复的",
+    "basicEquivalent": "able to recover quickly",
+    "synonymsIelts": ["adaptable", "robust", "hardy"],
+    "distractors": ["fragile", "vulnerable", "volatile"],
+    "collocations": [
+      { "phrase": "a resilient supply chain", "zh": "有韧性的供应链" },
+      { "phrase": "climate-resilient crops", "zh": "耐气候变化作物" }
+    ],
+    "exampleEn": "Diversified local economies proved far more resilient during global downturns.",
+    "exampleZh": "多元化的地方经济在全球衰退期间表现出强得多的韧性。",
+    "trapTipZh": "阅读生态与心理类高频词：bounce back quickly = resilient。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_volatile",
+    "word": "volatile",
+    "band": 7.5,
+    "ipaUk": "/ˈvɒl.ə.taɪl/",
+    "pos": "adj.",
+    "meaningZh": "动荡不定的，易变的（价格、局势、情绪）",
+    "basicEquivalent": "unstable / changing suddenly",
+    "synonymsIelts": ["erratic", "unpredictable", "turbulent"],
+    "distractors": ["steady", "stable", "consistent"],
+    "collocations": [
+      { "phrase": "volatile energy prices", "zh": "波动剧烈的能源价格" },
+      { "phrase": "a volatile market", "zh": "动荡的市场" }
+    ],
+    "exampleEn": "Small exporters struggle to plan ahead when currency exchange rates remain volatile.",
+    "exampleZh": "当汇率持续动荡时，小型出口商很难提前规划。",
+    "trapTipZh": "英音尾音读 /taɪl/，美音常读 /təl/，听力口音切换时注意识别。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_lucrative",
+    "word": "lucrative",
+    "band": 7.5,
+    "ipaUk": "/ˈluː.krə.tɪv/",
+    "pos": "adj.",
+    "meaningZh": "利润丰厚的，赚钱的",
+    "basicEquivalent": "very profitable",
+    "synonymsIelts": ["profitable", "remunerative", "rewarding"],
+    "distractors": ["unprofitable", "frugal", "modest"],
+    "collocations": [
+      { "phrase": "a lucrative market", "zh": "利润丰厚的市场" },
+      { "phrase": "a lucrative contract", "zh": "丰厚的合同" }
+    ],
+    "exampleEn": "Eco-tourism has emerged as a lucrative source of income for coastal villages.",
+    "exampleZh": "生态旅游已成为沿海村庄利润丰厚的收入来源。",
+    "trapTipZh": "听力商业与历史贸易题材常见：brought in huge profits = proved highly lucrative。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_scarce",
+    "word": "scarce",
+    "band": 7.0,
+    "ipaUk": "/skeəs/",
+    "pos": "adj.",
+    "meaningZh": "稀缺的，不足的",
+    "basicEquivalent": "rare / in short supply",
+    "synonymsIelts": ["limited", "meagre", "in short supply"],
+    "distractors": ["abundant", "ample", "ubiquitous"],
+    "collocations": [
+      { "phrase": "scarce resources", "zh": "稀缺资源" },
+      { "phrase": "affordable housing is scarce", "zh": "经济适用房紧缺" }
+    ],
+    "exampleEn": "In arid regions, allocating scarce water fairly among farms and cities is critical.",
+    "exampleZh": "在干旱地区，在农田和城市间公平分配稀缺水资源至关重要。",
+    "trapTipZh": "名词 scarcity（短缺）在雅思听力 Part 4 填空极易拼错：s-c-a-r-c-i-t-y。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_ambiguous",
+    "word": "ambiguous",
+    "band": 7.5,
+    "ipaUk": "/æmˈbɪɡ.ju.əs/",
+    "pos": "adj.",
+    "meaningZh": "模棱两可的，含糊不清的",
+    "basicEquivalent": "unclear / open to two meanings",
+    "synonymsIelts": ["vague", "equivocal", "obscure"],
+    "distractors": ["explicit", "unambiguous", "conclusive"],
+    "collocations": [
+      { "phrase": "ambiguous wording", "zh": "模棱两可的措辞" },
+      { "phrase": "remain ambiguous", "zh": "依然含糊不清" }
+    ],
+    "exampleEn": "The survey questions were criticised for being too ambiguous to yield reliable data.",
+    "exampleZh": "问卷问题因措辞过于含糊、难以产出可靠数据而受到批评。",
+    "trapTipZh": "反义词 explicit（清晰明确的）同样是 7.5+ 阅读高频考词。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_conclusive",
+    "word": "conclusive",
+    "band": 7.5,
+    "ipaUk": "/kənˈkluː.sɪv/",
+    "pos": "adj.",
+    "meaningZh": "确凿的，决定性的，不容置疑的",
+    "basicEquivalent": "final and proving beyond doubt",
+    "synonymsIelts": ["definitive", "decisive", "irrefutable"],
+    "distractors": ["tentative", "inconclusive", "speculative"],
+    "collocations": [
+      { "phrase": "conclusive evidence", "zh": "确凿的证据" },
+      { "phrase": "yield conclusive results", "zh": "得出确凿结果" }
+    ],
+    "exampleEn": "Researchers cautioned that the small sample size could not provide conclusive proof.",
+    "exampleZh": "研究人员提醒称，较小的样本量无法提供确凿证明。",
+    "trapTipZh": "阅读科研类最爱考反义词 tentative（初步的/暂定的）和 inconclusive（无定论的）。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_tentative",
+    "word": "tentative",
+    "band": 7.5,
+    "ipaUk": "/ˈten.tə.tɪv/",
+    "pos": "adj.",
+    "meaningZh": "初步的，暂定的，试探性的",
+    "basicEquivalent": "not yet certain / preliminary",
+    "synonymsIelts": ["provisional", "preliminary", "cautious"],
+    "distractors": ["conclusive", "definitive", "rigid"],
+    "collocations": [
+      { "phrase": "a tentative conclusion", "zh": "初步结论" },
+      { "phrase": "tentative findings", "zh": "初步研究结果" }
+    ],
+    "exampleEn": "Archaeologists offered only a tentative explanation for the alignment of the stones.",
+    "exampleZh": "考古学家对这些石块的排列仅给出了初步解释。",
+    "trapTipZh": "阅读 True/False/Not Given 经常把原文的 tentative 偷换成 confirmed/certain 来设错！",
+    "topic": "Research"
+  },
+  {
+    "id": "w_impetus",
+    "word": "impetus",
+    "band": 8.0,
+    "ipaUk": "/ˈɪm.pɪ.təs/",
+    "pos": "n.",
+    "meaningZh": "推动力，刺激，促进因素",
+    "basicEquivalent": "driving force / boost",
+    "synonymsIelts": ["catalyst", "stimulus", "momentum"],
+    "distractors": ["deterrent", "obstacle", "stagnation"],
+    "collocations": [
+      { "phrase": "provide fresh impetus", "zh": "注入新的推动力" },
+      { "phrase": "gain impetus", "zh": "获得发展动力" }
+    ],
+    "exampleEn": "The energy crisis gave fresh impetus to investment in offshore wind farms.",
+    "exampleZh": "能源危机为海上风电场的投资注入了新的推动力。",
+    "trapTipZh": "固定介词是 impetus FOR / TO sth，反义高分词是 deterrent（威慑/阻碍因素）。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_deterrent",
+    "word": "deterrent",
+    "band": 7.5,
+    "ipaUk": "/dɪˈter.ənt/",
+    "pos": "n.",
+    "meaningZh": "威慑因素，阻遏力量",
+    "basicEquivalent": "something that stops people doing bad things",
+    "synonymsIelts": ["disincentive", "obstacle", "check"],
+    "distractors": ["incentive", "impetus", "catalyst"],
+    "collocations": [
+      { "phrase": "act as a deterrent", "zh": "起到威慑作用" },
+      { "phrase": "an effective deterrent to crime", "zh": "对犯罪的有效威慑" }
+    ],
+    "exampleEn": "Heavier fines alone rarely act as a sufficient deterrent against illegal dumping.",
+    "exampleZh": "单靠高额罚款往往不足以对非法倾倒起到充分的威慑作用。",
+    "trapTipZh": "动词 deter sb FROM doing sth（阻止某人做某事），写作法律/社会题王牌词。",
+    "topic": "Urbanisation"
+  },
+  {
+    "id": "w_foster",
+    "word": "foster",
+    "band": 7.5,
+    "ipaUk": "/ˈfɒs.tər/",
+    "pos": "v.",
+    "meaningZh": "培养，促进，助长（合作、创新、氛围）",
+    "basicEquivalent": "encourage to grow",
+    "synonymsIelts": ["cultivate", "nurture", "promote"],
+    "distractors": ["stifle", "impede", "curb"],
+    "collocations": [
+      { "phrase": "foster innovation", "zh": "促进创新" },
+      { "phrase": "foster a sense of community", "zh": "培养社区归属感" }
+    ],
+    "exampleEn": "Interdisciplinary workshops are designed to foster collaboration across faculties.",
+    "exampleZh": "跨学科工作坊旨在促进各院系之间的合作。",
+    "trapTipZh": "比 encourage / promote 更地道；反义词 stifle（扼杀）同样高频。",
+    "topic": "Education"
+  },
+  {
+    "id": "w_stifle",
+    "word": "stifle",
+    "band": 8.0,
+    "ipaUk": "/ˈstaɪ.fəl/",
+    "pos": "v.",
+    "meaningZh": "扼杀，压制（创造力、竞争、异见）",
+    "basicEquivalent": "suppress / hold back",
+    "synonymsIelts": ["suppress", "inhibit", "curtail"],
+    "distractors": ["foster", "unleash", "stimulate"],
+    "collocations": [
+      { "phrase": "stifle creativity", "zh": "扼杀创造力" },
+      { "phrase": "stifle competition", "zh": "压制竞争" }
+    ],
+    "exampleEn": "Critics warn that overly rigid syllabuses may stifle students' intellectual curiosity.",
+    "exampleZh": "批评者警告，过于死板的教学大纲可能会扼杀学生的求知欲。",
+    "trapTipZh": "教育与科技监管话题的高分动词，与 foster 形成完美正反对照。",
+    "topic": "Education"
+  },
+  {
+    "id": "w_plausible",
+    "word": "plausible",
+    "band": 7.5,
+    "ipaUk": "/ˈplɔː.zə.bəl/",
+    "pos": "adj.",
+    "meaningZh": "合情合理的，看似可信的",
+    "basicEquivalent": "believable / reasonable",
+    "synonymsIelts": ["credible", "tenable", "convincing"],
+    "distractors": ["far-fetched", "absurd", "baseless"],
+    "collocations": [
+      { "phrase": "a plausible explanation", "zh": "合情合理的解释" },
+      { "phrase": "sound plausible", "zh": "听起来有道理" }
+    ],
+    "exampleEn": "Climate migration offers a plausible explanation for the sudden abandonment of the city.",
+    "exampleZh": "气候迁徙为这座城市的突然荒废提供了一个合理的解释。",
+    "trapTipZh": "雅思听力 Part 3 学生讨论观点时极常出现：That sounds plausible enough。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_prevalent",
+    "word": "prevalent",
+    "band": 7.5,
+    "ipaUk": "/ˈprev.əl.ənt/",
+    "pos": "adj.",
+    "meaningZh": "普遍存在的，盛行的",
+    "basicEquivalent": "very common at a time/place",
+    "synonymsIelts": ["widespread", "pervasive", "rife"],
+    "distractors": ["rare", "isolated", "uncommon"],
+    "collocations": [
+      { "phrase": "become increasingly prevalent", "zh": "变得越来越普遍" },
+      { "phrase": "prevalent among adolescents", "zh": "在青少年中普遍存在" }
+    ],
+    "exampleEn": "Sedentary lifestyles have become increasingly prevalent among office workers.",
+    "exampleZh": "久坐不动的生活方式在上班族中变得越来越普遍。",
+    "trapTipZh": "名词 prevalence（流行率/普遍程度）常出现在健康医学类阅读中。",
+    "topic": "Health"
+  },
+  {
+    "id": "w_allocate",
+    "word": "allocate",
+    "band": 7.0,
+    "ipaUk": "/ˈæl.ə.keɪt/",
+    "pos": "v.",
+    "meaningZh": "分配，划拨（资金、时间、资源）",
+    "basicEquivalent": "assign / give out for a purpose",
+    "synonymsIelts": ["earmark", "apportion", "designate"],
+    "distractors": ["withhold", "deplete", "hoard"],
+    "collocations": [
+      { "phrase": "allocate funding to", "zh": "将资金划拨给……" },
+      { "phrase": "resource allocation", "zh": "资源配置" }
+    ],
+    "exampleEn": "Municipal authorities decided to allocate a larger share of the budget to cycling lanes.",
+    "exampleZh": "市政当局决定将更大比例的预算划拨给自行车道。",
+    "trapTipZh": "记住结构 allocate + 资源 + TO + 对象；阅读里常替换 spend money on / set aside for。",
+    "topic": "Urbanisation"
+  },
+  {
+    "id": "w_deplete",
+    "word": "deplete",
+    "band": 7.5,
+    "ipaUk": "/dɪˈpliːt/",
+    "pos": "v.",
+    "meaningZh": "耗尽，大量消耗（资源、储备）",
+    "basicEquivalent": "use up almost completely",
+    "synonymsIelts": ["exhaust", "drain", "erode"],
+    "distractors": ["replenish", "restore", "accumulate"],
+    "collocations": [
+      { "phrase": "deplete natural resources", "zh": "耗尽自然资源" },
+      { "phrase": "ozone depletion", "zh": "臭氧层损耗" }
+    ],
+    "exampleEn": "Intensive monoculture farming can rapidly deplete essential soil nutrients.",
+    "exampleZh": "高强度单一作物耕作会迅速耗尽关键土壤养分。",
+    "trapTipZh": "反义词 replenish（补充/恢复储备）是环保阅读绝配！",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_inherent",
+    "word": "inherent",
+    "band": 7.5,
+    "ipaUk": "/ɪnˈher.ənt/",
+    "pos": "adj.",
+    "meaningZh": "固有的，内在的，与生俱来的",
+    "basicEquivalent": "built-in / natural part of",
+    "synonymsIelts": ["intrinsic", "innate", "inbuilt"],
+    "distractors": ["external", "incidental", "superficial"],
+    "collocations": [
+      { "phrase": "inherent risks", "zh": "固有风险" },
+      { "phrase": "inherent in the system", "zh": "系统本身固有的" }
+    ],
+    "exampleEn": "Algorithmic hiring tools may reproduce biases inherent in historical employment data.",
+    "exampleZh": "算法招聘工具可能会复现历史雇佣数据中固有的偏见。",
+    "trapTipZh": "搭配介词 IN：be inherent IN sth，绝不用 of。",
+    "topic": "Technology"
+  },
+  {
+    "id": "w_superficial",
+    "word": "superficial",
+    "band": 7.5,
+    "ipaUk": "/ˌsuː.pəˈfɪʃ.əl/",
+    "pos": "adj.",
+    "meaningZh": "肤浅的，表面的，不深入的",
+    "basicEquivalent": "only on the surface / shallow",
+    "synonymsIelts": ["shallow", "cursory", "cosmetic"],
+    "distractors": ["profound", "thorough", "comprehensive"],
+    "collocations": [
+      { "phrase": "a superficial understanding", "zh": "肤浅的理解" },
+      { "phrase": "superficial reforms", "zh": "流于表面的改革" }
+    ],
+    "exampleEn": "Skimming dozens of headlines gives readers only a superficial grasp of complex issues.",
+    "exampleZh": "粗略浏览几十条标题只能让读者对复杂议题形成肤浅的理解。",
+    "trapTipZh": "写作评价“治标不治本的措施”极好用：merely a superficial fix。",
+    "topic": "Education"
+  },
+  {
+    "id": "w_pragmatic",
+    "word": "pragmatic",
+    "band": 8.0,
+    "ipaUk": "/præɡˈmæt.ɪk/",
+    "pos": "adj.",
+    "meaningZh": "务实的，实用主义的",
+    "basicEquivalent": "practical and realistic",
+    "synonymsIelts": ["practical", "realistic", "matter-of-fact"],
+    "distractors": ["idealistic", "impractical", "dogmatic"],
+    "collocations": [
+      { "phrase": "a pragmatic approach", "zh": "务实的做法" },
+      { "phrase": "pragmatic compromise", "zh": "务实的妥协" }
+    ],
+    "exampleEn": "City planners opted for a pragmatic phased upgrade rather than demolishing the old station.",
+    "exampleZh": "城市规划者选择了务实的分阶段升级，而非拆除老车站。",
+    "trapTipZh": "阅读人物态度题高频词！反义是 idealistic（理想主义的）。",
+    "topic": "Urbanisation"
+  },
+  {
+    "id": "w_unanimous",
+    "word": "unanimous",
+    "band": 7.5,
+    "ipaUk": "/juːˈnæn.ɪ.məs/",
+    "pos": "adj.",
+    "meaningZh": "全体一致的，无异议的",
+    "basicEquivalent": "agreed by everyone",
+    "synonymsIelts": ["united", "consensual", "undivided"],
+    "distractors": ["divided", "contentious", "disputed"],
+    "collocations": [
+      { "phrase": "reach a unanimous decision", "zh": "达成一致决定" },
+      { "phrase": "unanimous approval", "zh": "一致通过" }
+    ],
+    "exampleEn": "The ethics committee reached a unanimous verdict to pause the trial pending further review.",
+    "exampleZh": "伦理委员会一致裁定暂停该试验以待进一步审查。",
+    "trapTipZh": "听力与阅读判断共识题常考：everyone agreed = unanimous；反义 contentious（有争议的）。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_contentious",
+    "word": "contentious",
+    "band": 8.0,
+    "ipaUk": "/kənˈten.ʃəs/",
+    "pos": "adj.",
+    "meaningZh": "有争议的，引起争论的",
+    "basicEquivalent": "causing disagreement / controversial",
+    "synonymsIelts": ["controversial", "disputed", "divisive"],
+    "distractors": ["unanimous", "undisputed", "straightforward"],
+    "collocations": [
+      { "phrase": "a contentious issue", "zh": "颇具争议的议题" },
+      { "phrase": "remain deeply contentious", "zh": "依然充满争议" }
+    ],
+    "exampleEn": "Expanding ultra-low emission zones remains a deeply contentious policy among commuters.",
+    "exampleZh": "扩大超低排放区在通勤群体中依然是一项极具争议的政策。",
+    "trapTipZh": "写作开头段替换 controversial 的绝佳 8.0 升级词！",
+    "topic": "Urbanisation"
+  },
+  {
+    "id": "w_replenish",
+    "word": "replenish",
+    "band": 7.5,
+    "ipaUk": "/rɪˈplen.ɪʃ/",
+    "pos": "v.",
+    "meaningZh": "补充，重新蓄满（储备、资源）",
+    "basicEquivalent": "refill / restore supply",
+    "synonymsIelts": ["restore", "refill", "renew"],
+    "distractors": ["deplete", "exhaust", "drain"],
+    "collocations": [
+      { "phrase": "replenish groundwater", "zh": "补充地下水" },
+      { "phrase": "replenish fish stocks", "zh": "恢复鱼类资源" }
+    ],
+    "exampleEn": "Seasonal fishing bans allow depleted coastal ecosystems time to replenish.",
+    "exampleZh": "季节性休渔期让枯竭的沿海生态系统得以恢复生机。",
+    "trapTipZh": "与 deplete（耗尽）构成雅思环保阅读最经典的一对反义词。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_catalyst",
+    "word": "catalyst",
+    "band": 7.5,
+    "ipaUk": "/ˈkæt.əl.ɪst/",
+    "pos": "n.",
+    "meaningZh": "催化剂，促成变革的关键因素",
+    "basicEquivalent": "trigger for major change",
+    "synonymsIelts": ["impetus", "stimulus", "spark"],
+    "distractors": ["deterrent", "obstacle", "bottleneck"],
+    "collocations": [
+      { "phrase": "act as a catalyst for", "zh": "充当……的催化剂" },
+      { "phrase": "a catalyst for reform", "zh": "改革的催化剂" }
+    ],
+    "exampleEn": "High-speed rail served as a powerful catalyst for regional economic integration.",
+    "exampleZh": "高速铁路成为了区域经济一体化的强大催化剂。",
+    "trapTipZh": "固定介词搭配 catalyst FOR sth，写作社会/科技变革句极出彩。",
+    "topic": "Technology"
+  },
+  {
+    "id": "w_repercussion",
+    "word": "repercussion",
+    "band": 8.0,
+    "ipaUk": "/ˌriː.pəˈkʌʃ.ən/",
+    "pos": "n.",
+    "meaningZh": "（常指不良的）深远后果，连锁反响",
+    "basicEquivalent": "bad long-term consequence",
+    "synonymsIelts": ["consequence", "ramification", "fallout"],
+    "distractors": ["origin", "incentive", "remedy"],
+    "collocations": [
+      { "phrase": "far-reaching repercussions", "zh": "深远的连锁后果" },
+      { "phrase": "economic repercussions", "zh": "经济反响/后果" }
+    ],
+    "exampleEn": "Ignoring data privacy rules can carry severe legal and reputational repercussions.",
+    "exampleZh": "忽视数据隐私法规可能会带来严重的法律与声誉后果。",
+    "trapTipZh": "通常使用复数形式 repercussions，完美替代平庸的 bad results。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_scrutinise",
+    "word": "scrutinise",
+    "band": 7.5,
+    "ipaUk": "/ˈskruː.tɪ.naɪz/",
+    "pos": "v.",
+    "meaningZh": "仔细审查，严格检视",
+    "basicEquivalent": "examine very carefully",
+    "synonymsIelts": ["inspect", "audit", "examine closely"],
+    "distractors": ["overlook", "disregard", "skim"],
+    "collocations": [
+      { "phrase": "scrutinise the data", "zh": "仔细核查数据" },
+      { "phrase": "under public scrutiny", "zh": "处于公众审视之下" }
+    ],
+    "exampleEn": "Independent committees scrutinise every clinical dataset before approving a vaccine.",
+    "exampleZh": "独立委员会在批准疫苗前会对每份临床数据集进行严格审查。",
+    "trapTipZh": "英式拼写 scrutinise / 美式 scrutinize 雅思均认可，名词 scrutiny 同样高频。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_deteriorate",
+    "word": "deteriorate",
+    "band": 7.5,
+    "ipaUk": "/dɪˈtɪə.ri.ə.reɪt/",
+    "pos": "v.",
+    "meaningZh": "恶化，退化，变差",
+    "basicEquivalent": "become progressively worse",
+    "synonymsIelts": ["worsen", "decline", "degrade"],
+    "distractors": ["improve", "flourish", "recover"],
+    "collocations": [
+      { "phrase": "air quality deteriorates", "zh": "空气质量恶化" },
+      { "phrase": "deteriorating infrastructure", "zh": "日渐老化的基础设施" }
+    ],
+    "exampleEn": "Without routine maintenance, coastal bridges can deteriorate rapidly in salty air.",
+    "exampleZh": "若缺乏日常维护，沿海桥梁在含盐空气中会迅速老化恶化。",
+    "trapTipZh": "不及物动词！对比 exacerbate（及物：使某事恶化）vs deteriorate（不及物：自身变差）。",
+    "topic": "Environment"
+  },
+  {
+    "id": "w_feasible",
+    "word": "feasible",
+    "band": 7.5,
+    "ipaUk": "/ˈfiː.zə.bəl/",
+    "pos": "adj.",
+    "meaningZh": "切实可行的，行得通的",
+    "basicEquivalent": "possible and practical",
+    "synonymsIelts": ["viable", "workable", "achievable"],
+    "distractors": ["impractical", "futile", "absurd"],
+    "collocations": [
+      { "phrase": "technically feasible", "zh": "技术上可行" },
+      { "phrase": "a feasible solution", "zh": "可行的解决方案" }
+    ],
+    "exampleEn": "Engineers confirmed that converting disused rail tunnels into cycle paths is entirely feasible.",
+    "exampleZh": "工程师确认将废弃铁路隧道改造成自行车道完全可行。",
+    "trapTipZh": "雅思听力 Part 3 讨论实验或规划可行性时超级高频！",
+    "topic": "Technology"
+  },
+  {
+    "id": "w_lucid",
+    "word": "lucid",
+    "band": 8.0,
+    "ipaUk": "/ˈluː.sɪd/",
+    "pos": "adj.",
+    "meaningZh": "清晰易懂的，条理分明的",
+    "basicEquivalent": "clear and easy to understand",
+    "synonymsIelts": ["coherent", "transparent", "articulate"],
+    "distractors": ["ambiguous", "obscure", "convoluted"],
+    "collocations": [
+      { "phrase": "a lucid explanation", "zh": "清晰的解释" },
+      { "phrase": "lucid prose", "zh": "条理分明的行文" }
+    ],
+    "exampleEn": "The professor’s lucid overview made quantum computing accessible to first-year students.",
+    "exampleZh": "教授清晰透彻的概述让大一新生也能轻松理解量子计算。",
+    "trapTipZh": "反义词 convoluted（晦涩绕口的）与 ambiguous（含糊的）在阅读书评类常考。",
+    "topic": "Education"
+  },
+  {
+    "id": "w_autonomous",
+    "word": "autonomous",
+    "band": 7.5,
+    "ipaUk": "/ɔːˈtɒn.ə.məs/",
+    "pos": "adj.",
+    "meaningZh": "自主的，自动运行的，自治的",
+    "basicEquivalent": "self-governing / operating alone",
+    "synonymsIelts": ["independent", "self-directed", "automated"],
+    "distractors": ["dependent", "subordinate", "manual"],
+    "collocations": [
+      { "phrase": "autonomous vehicles", "zh": "自动驾驶汽车" },
+      { "phrase": "autonomous learning", "zh": "自主学习" }
+    ],
+    "exampleEn": "Autonomous delivery drones could trim last-mile logistics costs in remote highlands.",
+    "exampleZh": "自主配送无人机有望削减偏远高地的最后一公里物流成本。",
+    "trapTipZh": "名词 autonomy（自主权）在教育与职场话题写作里是 7.5+ 高频得分词。",
+    "topic": "Technology"
+  },
+  {
+    "id": "w_empirical",
+    "word": "empirical",
+    "band": 8.0,
+    "ipaUk": "/ɪmˈpɪr.ɪ.kəl/",
+    "pos": "adj.",
+    "meaningZh": "实证的，以实验观察为依据的",
+    "basicEquivalent": "based on real data and tests",
+    "synonymsIelts": ["evidence-based", "observational", "experimental"],
+    "distractors": ["theoretical", "speculative", "anecdotal"],
+    "collocations": [
+      { "phrase": "empirical evidence", "zh": "实证依据" },
+      { "phrase": "empirical research", "zh": "实证研究" }
+    ],
+    "exampleEn": "Sound public health policy should rest on robust empirical evidence rather than anecdote.",
+    "exampleZh": "合理的公共卫生政策应建立在扎实的实证依据而非轶事传闻之上。",
+    "trapTipZh": "科研类阅读常把 empirical（实证的）与 anecdotal（传闻的）/ theoretical（纯理论的）做对比考点。",
+    "topic": "Research"
+  },
+  {
+    "id": "w_stagnate",
+    "word": "stagnate",
+    "band": 7.5,
+    "ipaUk": "/stæɡˈneɪt/",
+    "pos": "v.",
+    "meaningZh": "停滞不前，陷入萧条",
+    "basicEquivalent": "stop growing or developing",
+    "synonymsIelts": ["plateau", "stall", "languish"],
+    "distractors": ["surge", "flourish", "accelerate"],
+    "collocations": [
+      { "phrase": "wages stagnate", "zh": "工资停滞不前" },
+      { "phrase": "economic stagnation", "zh": "经济停滞" }
+    ],
+    "exampleEn": "When real wages stagnate while rents climb, urban household savings shrink sharply.",
+    "exampleZh": "当实际工资停滞而房租攀升时，城市家庭储蓄会大幅缩水。",
+    "trapTipZh": "Task 1 图表描写“数据保持持平不动”时，stagnate / plateau 是 7.5+ 必备词。",
+    "topic": "Economics"
+  },
+  {
+    "id": "w_vulnerable",
+    "word": "vulnerable",
+    "band": 7.0,
+    "ipaUk": "/ˈvʌl.nər.ə.bəl/",
+    "pos": "adj.",
+    "meaningZh": "脆弱的，易受伤害的",
+    "basicEquivalent": "easily hurt or affected",
+    "synonymsIelts": ["susceptible", "exposed", "prone"],
+    "distractors": ["resilient", "immune", "impervious"],
+    "collocations": [
+      { "phrase": "vulnerable communities", "zh": "弱势群体/易受灾社区" },
+      { "phrase": "vulnerable to cyberattacks", "zh": "易受网络攻击" }
+    ],
+    "exampleEn": "Low-income coastal neighbourhoods remain disproportionately vulnerable to rising sea levels.",
+    "exampleZh": "低收入沿海社区在海平面上升面前依然尤为脆弱。",
+    "trapTipZh": "注意拼写和英音发音：vul-ner-a-ble，常搭配介词 TO。",
+    "topic": "Health"
+  },
+  {
+    "id": "w_subsidise",
+    "word": "subsidise",
+    "band": 7.5,
+    "ipaUk": "/ˈsʌb.sɪ.daɪz/",
+    "pos": "v.",
+    "meaningZh": "补贴，资助（政府/机构对行业或民生）",
+    "basicEquivalent": "pay part of the cost to support",
+    "synonymsIelts": ["fund", "underwrite", "finance"],
+    "distractors": ["tax", "penalise", "confiscate"],
+    "collocations": [
+      { "phrase": "subsidise renewable energy", "zh": "补贴可再生能源" },
+      { "phrase": "government subsidies", "zh": "政府补贴" }
+    ],
+    "exampleEn": "Several European capitals subsidise off-peak rail passes to curb commuter car use.",
+    "exampleZh": "多个欧洲首都对非高峰铁路通票提供补贴，以控制通勤私家车使用。",
+    "trapTipZh": "写作政府类万能高频动词！名词 subsidy（复数 subsidies）。",
+    "topic": "Economics"
+  }
+]
