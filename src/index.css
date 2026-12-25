@@ -22,3 +22,28 @@
     @apply hidden sm:inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-[11px] font-semibold text-gray-500 bg-gray-100 border border-gray-200 rounded-md;
   }
 }
+
+/* Handheld Console Landscape Mode for Phones (e.g. 844x390 / 915x412) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .vn-stage {
+    min-height: calc(100dvh - 16px) !important;
+    max-height: calc(100dvh - 16px) !important;
+  }
+  .vn-portrait {
+    width: 92px !important;
+  }
+  .vn-dialogue-box {
+    padding: 0.6rem 0.9rem !important;
+  }
+  .vn-dialogue-box p {
+    font-size: 0.875rem !important;
+    line-height: 1.35 !important;
+    min-height: auto !important;
+  }
+  .map-stage-box {
+    max-height: calc(100dvh - 18px);
+    max-width: calc((100dvh - 18px) * 16 / 9);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

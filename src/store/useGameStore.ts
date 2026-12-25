@@ -57,6 +57,7 @@ interface GameState {
   coins: number;
   xp: number;
   accent: AccentType;
+  speechRate: number;
   muted: boolean;
   bgmEnabled: boolean;
   immersionMode: boolean;
@@ -112,6 +113,7 @@ interface GameState {
   toggleBgm: () => void;
   toggleImmersionMode: () => void;
   setAccent: (accent: AccentType) => void;
+  setSpeechRate: (rate: number) => void;
   toggleMute: () => void;
   toggleBlindModeDefault: () => void;
   setTargetBand: (band: number) => void;
@@ -129,6 +131,7 @@ export const useGameStore = create<GameState>()(
       coins: 120,
       xp: 0,
       accent: 'uk',
+      speechRate: 1.0,
       muted: false,
       bgmEnabled: true,
       immersionMode: false,
@@ -352,6 +355,7 @@ export const useGameStore = create<GameState>()(
       toggleBgm: () => set((s) => ({ bgmEnabled: !s.bgmEnabled })),
       toggleImmersionMode: () => set((s) => ({ immersionMode: !s.immersionMode })),
       setAccent: (accent) => set({ accent }),
+      setSpeechRate: (speechRate) => set({ speechRate: Math.max(0.65, Math.min(1.4, speechRate)) }),
       toggleMute: () => set((s) => ({ muted: !s.muted })),
       toggleBlindModeDefault: () => set((s) => ({ blindModeDefault: !s.blindModeDefault })),
       setTargetBand: (targetBand) => set({ targetBand }),

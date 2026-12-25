@@ -5,16 +5,14 @@ import { bgmEngine } from './bgm';
  * Bulletproof Cross-Platform IELTS Audio Engine (PC + iOS Safari + Android + WeChat)
  *
  * Playback priority:
- *  1. Local pre-generated UK/AU neural MP3 (/audio/words|colloc|listening/*.mp3)
+ *  1. Local pre-generated UK/AU multi-cast neural MP3 (./audio/dialogue|words|colloc|listening/*.mp3)
  *  2. Online Studio UK Word MP3 (Youdao dictvoice, type=1, direct China access)
- *  3. Online UK Sentence/Phrase MP3 (Baidu gettts, lan=uk, direct China access with no-referrer)
+ *  3. Online UK/EN Sentence MP3 (Baidu gettts, direct China access with no-referrer)
  *  4. Browser Web Speech API fallback (fixed Chrome/Safari cancel-then-speak bug)
  *
- * Uses a single persistent unlocked HTMLAudioElement so iOS/Android allow playback
- * even after async transitions or card switches.
+ * Supports global user-controlled speech speed (0.75x ~ 1.3x) across every module!
  */
 
-// 1-sample silent WAV data URI for unlocking iOS/Android HTMLAudioElement on first tap
 const SILENT_WAV_DATA_URI =
   'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
@@ -22,6 +20,48 @@ let sharedAudio: HTMLAudioElement | null = null;
 let audioUnlocked = false;
 let activePlayToken = 0;
 let audioCtx: AudioContext | null = null;
+let globalSpeechRate = 1.0;
+
+export function setGlobalSpeechRate(rate: number): void {
+  globalSpeechRate = Math.max(0.65, Math.min(1.4, rate));
+  if (sharedAudio && !sharedAudio.paused) {
+    try {
+      sharedAudio.playbackRate = globalSpeechRate;
+    } catch {
+      // ignore
+    }
+  }
+}
+
+export function getGlobalSpeechRate(): number {
+  return globalSpeechRate;
+}
+
+/** Deterministic FNV-1a 32-bit hash matching scripts/generate_dialogue_audio.py */
+function normalizeDialogueText(s: string): string {
+  return s
+    .replace(/“/g, '"')
+    .replace(/”/g, '"')
+    .replace(/’/g, "'")
+    .replace(/‘/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function fnv1a32Hex(s: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
+}
+
+export function getDialogueMp3Path(voiceRole: string, text: string): string {
+  const norm = normalizeDialogueText(text);
+  const hash = fnv1a32Hex(`${voiceRole}|${norm}`);
+  return `./audio/dialogue/dlg_${voiceRole}_${hash}.mp3`;
+}
 
 function getSharedAudio(): HTMLAudioElement | null {
   if (typeof window === 'undefined') return null;
@@ -47,15 +87,10 @@ function getAudioContext(): AudioContext | null {
   return audioCtx;
 }
 
-/**
- * Call once inside the very first user gesture (pointerdown / touchstart / click)
- * to unlock both HTMLAudioElement and Web Audio API on iOS Safari & mobile browsers.
- */
 export function unlockMobileAudio(): void {
   if (typeof window === 'undefined') return;
   getAudioContext();
 
-  // Warm up browser speech voices in background
   if ('speechSynthesis' in window) {
     try {
       window.speechSynthesis.getVoices();
@@ -137,7 +172,6 @@ function playUrlOnSharedAudio(url: string, rate: number, token: number): Promise
       resolve(ok);
     };
 
-    // Guard against hanging network fetches (e.g., offline mobile)
     timeoutId = window.setTimeout(() => {
       if (el.readyState < 2 && el.currentTime === 0) {
         try {
@@ -149,13 +183,15 @@ function playUrlOnSharedAudio(url: string, rate: number, token: number): Promise
       }
     }, 6500);
 
+    const clampedRate = Math.max(0.55, Math.min(1.6, rate));
     el.muted = false;
     el.volume = 1.0;
     el.onended = () => finish(true);
     el.onerror = () => finish(false);
     el.src = url;
     try {
-      el.playbackRate = Math.max(0.65, Math.min(1.5, rate));
+      el.defaultPlaybackRate = clampedRate;
+      el.playbackRate = clampedRate;
     } catch {
       // ignore unsupported playbackRate
     }
@@ -165,6 +201,11 @@ function playUrlOnSharedAudio(url: string, rate: number, token: number): Promise
       playPromise
         .then(() => {
           audioUnlocked = true;
+          try {
+            el.playbackRate = clampedRate;
+          } catch {
+            // ignore
+          }
         })
         .catch(() => finish(false));
     }
@@ -179,14 +220,18 @@ function cleanTextForOnlineTts(raw: string): string {
     .trim();
 }
 
-function buildFallbackAudioUrls(text: string, accent: AccentType, rate: number): string[] {
+function buildFallbackAudioUrls(
+  text: string,
+  accent: AccentType,
+  effectiveRate: number,
+  voiceRole?: string
+): string[] {
   const cleaned = cleanTextForOnlineTts(text);
   if (!cleaned) return [];
 
   const urls: string[] = [];
   const isSingleWord = /^[A-Za-z][A-Za-z-]{0,30}$/.test(cleaned);
 
-  // Tier 2: Studio UK pronunciation for single words (Youdao type=1 = British English)
   if (isSingleWord) {
     urls.push(
       `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleaned)}&type=${
@@ -195,11 +240,12 @@ function buildFallbackAudioUrls(text: string, accent: AccentType, rate: number):
     );
   }
 
-  // Tier 3: Baidu UK English TTS MP3 (works cleanly in mainland China for both words & sentences!)
   const baiduText = cleaned.length > 260 ? cleaned.slice(0, 260) : cleaned;
-  const spd = rate < 0.88 ? 2 : 3;
+  // Distinguish male/hero vs NPC voices even in dynamic online fallback via uk vs en voice
+  const lan = voiceRole === 'hero_boy' || voiceRole === 'arthur' || voiceRole === 'warden' ? 'en' : 'uk';
+  const spd = effectiveRate < 0.85 ? 2 : effectiveRate > 1.15 ? 4 : 3;
   urls.push(
-    `https://fanyi.baidu.com/gettts?lan=uk&text=${encodeURIComponent(
+    `https://fanyi.baidu.com/gettts?lan=${lan}&text=${encodeURIComponent(
       baiduText
     )}&spd=${spd}&source=web`
   );
@@ -211,7 +257,8 @@ function speakWithWebSpeech(
   text: string,
   accent: AccentType,
   rate: number,
-  token: number
+  token: number,
+  voiceRole?: string
 ): Promise<void> {
   return new Promise((resolve) => {
     if (
@@ -231,15 +278,28 @@ function speakWithWebSpeech(
       const utterance = new SpeechSynthesisUtterance(text);
       const targetLang = accent === 'au' ? 'en-AU' : 'en-GB';
       utterance.lang = targetLang;
-      utterance.rate = rate;
+      utterance.rate = Math.max(0.55, Math.min(1.6, rate));
+
+      const wantsMale =
+        voiceRole === 'hero_boy' ||
+        voiceRole === 'arthur' ||
+        voiceRole === 'warden' ||
+        voiceRole === 'shenyan' ||
+        voiceRole === 'linmo';
 
       const voices = window.speechSynthesis.getVoices();
       const exactVoice =
-        voices.find(
-          (v) =>
-            v.lang.toLowerCase() === targetLang.toLowerCase() &&
-            /natural|neural|google|daniel|serena|karen|gordon|libby|sonia/i.test(v.name)
-        ) ||
+        (wantsMale
+          ? voices.find(
+              (v) =>
+                v.lang.toLowerCase().startsWith('en') &&
+                /daniel|oliver|ryan|george|male|gordon|arthur|alex|guy|andrew/i.test(v.name)
+            )
+          : voices.find(
+              (v) =>
+                v.lang.toLowerCase().startsWith('en') &&
+                /sonia|libby|hollie|serena|karen|natasha|female|samantha|ava/i.test(v.name)
+            )) ||
         voices.find((v) => v.lang.toLowerCase() === targetLang.toLowerCase()) ||
         voices.find((v) => v.lang.toLowerCase().startsWith('en-gb')) ||
         voices.find((v) => v.lang.toLowerCase().startsWith('en'));
@@ -247,6 +307,8 @@ function speakWithWebSpeech(
       if (exactVoice) {
         utterance.voice = exactVoice;
       }
+      if (voiceRole === 'warden') utterance.pitch = 0.8;
+      else if (voiceRole === 'hero_boy') utterance.pitch = 1.08;
 
       let done = false;
       const safeResolve = () => {
@@ -257,7 +319,6 @@ function speakWithWebSpeech(
 
       utterance.onend = safeResolve;
       utterance.onerror = safeResolve;
-      // Failsafe so UI never sticks in "playing" state if browser silently drops speech
       window.setTimeout(safeResolve, Math.min(18000, Math.max(3000, text.length * 110)));
 
       try {
@@ -267,7 +328,6 @@ function speakWithWebSpeech(
       }
     };
 
-    // Classic Chrome/Safari fix: only cancel if active, and yield briefly before speak()
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
       window.speechSynthesis.cancel();
       window.setTimeout(doSpeak, 40);
@@ -279,18 +339,21 @@ function speakWithWebSpeech(
 
 /**
  * Play high-quality IELTS English pronunciation across PC & mobile browsers.
+ * Automatically respects global user speed setting (speechRate).
  */
 export async function playIeltsAudio(options: {
   mp3Path?: string;
   text: string;
   accent?: AccentType;
-  rate?: number;
+  rate?: number; // relative multiplier (e.g. 0.78 for slow button, 1.0 normal)
+  voiceRole?: string;
   onStart?: () => void;
   onEnd?: () => void;
 }): Promise<void> {
-  const { mp3Path, text, accent = 'uk', rate = 1.0, onStart, onEnd } = options;
+  const { mp3Path, text, accent = 'uk', rate = 1.0, voiceRole, onStart, onEnd } = options;
   stopSpeaking();
   const token = activePlayToken;
+  const effectiveRate = Math.max(0.55, Math.min(1.6, rate * globalSpeechRate));
   bgmEngine.setDucked(true);
   onStart?.();
 
@@ -301,23 +364,23 @@ export async function playIeltsAudio(options: {
     onEnd?.();
   };
 
-  // Tier 1: Local pre-synthesized neural MP3
+  // Tier 1: Local pre-synthesized multi-cast neural MP3
   if (mp3Path) {
-    const ok = await playUrlOnSharedAudio(mp3Path, rate, token);
+    const ok = await playUrlOnSharedAudio(mp3Path, effectiveRate, token);
     if (ok || token !== activePlayToken) {
       finish();
       return;
     }
   }
 
-  // Tier 2 & 3: Direct UK MP3 audio (Youdao for single words -> Baidu UK TTS for phrases/sentences)
-  const fallbackUrls = buildFallbackAudioUrls(text, accent, rate);
+  // Tier 2 & 3: Direct UK/EN MP3 audio (Youdao words -> Baidu TTS sentences)
+  const fallbackUrls = buildFallbackAudioUrls(text, accent, effectiveRate, voiceRole);
   for (const url of fallbackUrls) {
     if (token !== activePlayToken) {
       finish();
       return;
     }
-    const ok = await playUrlOnSharedAudio(url, rate, token);
+    const ok = await playUrlOnSharedAudio(url, effectiveRate, token);
     if (ok) {
       finish();
       return;
@@ -326,14 +389,11 @@ export async function playIeltsAudio(options: {
 
   // Tier 4: Browser Web Speech API fallback (offline mode)
   if (token === activePlayToken) {
-    await speakWithWebSpeech(text, accent, rate, token);
+    await speakWithWebSpeech(text, accent, effectiveRate, token, voiceRole);
   }
   finish();
 }
 
-/**
- * Crisp tactile Web Audio sound effects (zero external assets).
- */
 export function playSfx(kind: 'correct' | 'combo' | 'wrong' | 'complete', muted: boolean): void {
   if (muted) return;
   const ctx = getAudioContext();
@@ -362,13 +422,13 @@ export function playSfx(kind: 'correct' | 'combo' | 'wrong' | 'complete', muted:
   };
 
   if (kind === 'correct') {
-    playTone(587.33, now, 0.12, 0.08, 'triangle'); // D5
-    playTone(880, now + 0.07, 0.16, 0.09, 'triangle'); // A5
+    playTone(587.33, now, 0.12, 0.08, 'triangle');
+    playTone(880, now + 0.07, 0.16, 0.09, 'triangle');
   } else if (kind === 'combo') {
-    playTone(523.25, now, 0.1, 0.08, 'triangle'); // C5
-    playTone(659.25, now + 0.06, 0.1, 0.08, 'triangle'); // E5
-    playTone(783.99, now + 0.12, 0.12, 0.09, 'triangle'); // G5
-    playTone(1046.5, now + 0.18, 0.2, 0.1, 'triangle'); // C6
+    playTone(523.25, now, 0.1, 0.08, 'triangle');
+    playTone(659.25, now + 0.06, 0.1, 0.08, 'triangle');
+    playTone(783.99, now + 0.12, 0.12, 0.09, 'triangle');
+    playTone(1046.5, now + 0.18, 0.2, 0.1, 'triangle');
   } else if (kind === 'wrong') {
     playTone(240, now, 0.14, 0.08, 'sawtooth');
     playTone(190, now + 0.08, 0.18, 0.07, 'sawtooth');

@@ -1,10 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, FastForward, ChevronRight, Sparkles, Languages } from 'lucide-react';
+import { Volume2, FastForward, ChevronRight, Sparkles, Languages, Gauge } from 'lucide-react';
 import { CHARACTERS } from '../../data/story_quests';
-import { playIeltsAudio, playSfx, stopSpeaking } from '../../engine/audio';
+import { getDialogueMp3Path, playIeltsAudio, playSfx, stopSpeaking } from '../../engine/audio';
 import { getHeroPortrait, useGameStore } from '../../store/useGameStore';
 import type { CharacterId, DialogueChoice, DialogueLine, VocabHighlight } from '../../types/rpg';
+
+const SPEED_STEPS = [0.75, 0.9, 1.0, 1.15, 1.3];
 
 interface VisualNovelSceneProps {
   sceneImage: string;
@@ -21,7 +23,15 @@ export function VisualNovelScene({
   defaultPartnerId = 'arthur',
   onComplete,
 }: VisualNovelSceneProps) {
-  const { muted, heroGender, heroName, immersionMode, toggleImmersionMode } = useGameStore();
+  const {
+    muted,
+    heroGender,
+    heroName,
+    immersionMode,
+    toggleImmersionMode,
+    speechRate,
+    setSpeechRate,
+  } = useGameStore();
   const [lineIdx, setLineIdx] = useState(0);
   const [choiceReply, setChoiceReply] = useState<{
     speaker: CharacterId;
@@ -82,22 +92,37 @@ export function VisualNovelScene({
     return () => window.clearInterval(timer);
   }, [activeEn, lineIdx, choiceReply]);
 
+  const activeVoiceRole =
+    activeSpeakerId === 'player'
+      ? heroGender === 'girl'
+        ? 'hero_girl'
+        : 'hero_boy'
+      : activeSpeakerId;
+
   const speakCurrentLine = useCallback(() => {
     if (!activeEn) return;
     const voiceAccent = speakerMeta.accent ?? 'uk';
     playIeltsAudio({
+      mp3Path: getDialogueMp3Path(activeVoiceRole, activeEn),
       text: activeEn,
       accent: voiceAccent,
-      rate: 0.96,
+      voiceRole: activeVoiceRole,
+      rate: 1.0,
     });
-  }, [activeEn, speakerMeta.accent]);
+  }, [activeEn, speakerMeta.accent, activeVoiceRole]);
 
-  // Auto-read English dialogue lines (and clean up on line switch / unmount)
+  const cycleSpeechSpeed = () => {
+    const idx = SPEED_STEPS.findIndex((s) => Math.abs(s - speechRate) < 0.03);
+    const next = SPEED_STEPS[(idx + 1) % SPEED_STEPS.length];
+    setSpeechRate(next);
+  };
+
+  // Auto-read English dialogue lines in each character's distinct voice
   useEffect(() => {
-    if (autoSpeak && activeEn && lineIdx > 0) {
+    if (autoSpeak && activeEn) {
       const t = window.setTimeout(() => {
         speakCurrentLine();
-      }, 120);
+      }, 140);
       return () => {
         window.clearTimeout(t);
         stopSpeaking();
@@ -171,7 +196,7 @@ export function VisualNovelScene({
   const showChineseNow = !immersionMode || revealedZh;
 
   return (
-    <div className="relative w-full min-h-[78vh] sm:min-h-[82vh] rounded-3xl overflow-hidden shadow-2xl border border-amber-400/25 bg-slate-950 flex flex-col justify-between select-none">
+    <div className="vn-stage relative w-full min-h-[78vh] sm:min-h-[82vh] rounded-3xl overflow-hidden shadow-2xl border border-amber-400/25 bg-slate-950 flex flex-col justify-between select-none">
       {/* Full-bleed Illustrated Scene Background */}
       <motion.img
         src={sceneImage}
@@ -232,7 +257,7 @@ export function VisualNovelScene({
           className="relative"
         >
           <div
-            className={`w-32 sm:w-52 aspect-[3/4] rounded-2xl overflow-hidden border-2 shadow-[0_18px_45px_rgba(0,0,0,0.75)] bg-slate-900 ${
+            className={`vn-portrait w-32 sm:w-52 aspect-[3/4] rounded-2xl overflow-hidden border-2 shadow-[0_18px_45px_rgba(0,0,0,0.75)] bg-slate-900 ${
               isPlayerSpeaking ? 'border-emerald-400 ring-2 ring-emerald-400/30' : 'border-white/20'
             }`}
           >
@@ -264,7 +289,7 @@ export function VisualNovelScene({
               className="relative"
             >
               <div
-                className={`w-32 sm:w-52 aspect-[3/4] rounded-2xl overflow-hidden border-2 shadow-[0_18px_45px_rgba(0,0,0,0.75)] bg-slate-900 ${
+                className={`vn-portrait w-32 sm:w-52 aspect-[3/4] rounded-2xl overflow-hidden border-2 shadow-[0_18px_45px_rgba(0,0,0,0.75)] bg-slate-900 ${
                   isNpcSpeaking ? 'border-amber-400 ring-2 ring-amber-400/30' : 'border-white/20'
                 }`}
               >
@@ -286,7 +311,7 @@ export function VisualNovelScene({
       <div className="relative z-20 p-3 sm:p-5">
         <div
           onClick={advance}
-          className="cursor-pointer rounded-2xl bg-slate-950/90 backdrop-blur-xl border border-amber-400/35 p-4 sm:p-5 shadow-[0_14px_45px_rgba(0,0,0,0.7)]"
+          className="vn-dialogue-box cursor-pointer rounded-2xl bg-slate-950/90 backdrop-blur-xl border border-amber-400/35 p-4 sm:p-5 shadow-[0_14px_45px_rgba(0,0,0,0.7)]"
         >
           {/* Speaker Header + Voice Play */}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -301,7 +326,19 @@ export function VisualNovelScene({
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  cycleSpeechSpeed();
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-sky-400/40 text-sky-200 text-[11px] font-bold transition-colors"
+                title="点击切换全局语速 (0.75x ~ 1.3x)"
+              >
+                <Gauge className="w-3.5 h-3.5 text-sky-400" />
+                <span>语速 {speechRate.toFixed(2).replace(/\.00$/, '.0')}x</span>
+              </button>
               <button
                 type="button"
                 onClick={(e) => {

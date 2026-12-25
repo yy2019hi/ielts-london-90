@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   Map,
   Trees,
@@ -15,11 +15,16 @@ import {
   Flame,
   Coins,
   UserCog,
+  Gauge,
+  Maximize2,
+  Minimize2,
+  Smartphone,
+  X,
 } from 'lucide-react';
 import { useGameStore } from './store/useGameStore';
 import { PROLOGUE_DIALOGUE } from './data/story_quests';
 import { loadFullIeltsLexicon } from './data/lexiconLoader';
-import { unlockMobileAudio } from './engine/audio';
+import { setGlobalSpeechRate, unlockMobileAudio } from './engine/audio';
 import { bgmEngine } from './engine/bgm';
 import { LondonWorldMap } from './modules/rpg/LondonWorldMap';
 import { WildernessWordMap } from './modules/rpg/WildernessWordMap';
@@ -48,12 +53,16 @@ type NavTab =
   | 'bounties'
   | 'curses';
 
+const SPEED_OPTIONS = [0.75, 0.9, 1.0, 1.15, 1.3];
+
 export default function App() {
   const {
     streak,
     coins,
     accent,
     setAccent,
+    speechRate,
+    setSpeechRate,
     muted,
     toggleMute,
     bgmEnabled,
@@ -72,13 +81,43 @@ export default function App() {
   const [showHeroModal, setShowHeroModal] = useState(false);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
 
+  // Mobile Orientation & Fullscreen Console State
+  const [viewport, setViewport] = useState(() => ({
+    w: typeof window !== 'undefined' ? window.innerWidth : 1280,
+    h: typeof window !== 'undefined' ? window.innerHeight : 800,
+  }));
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [dismissPortraitTip, setDismissPortraitTip] = useState(false);
+  const [landscapeToast, setLandscapeToast] = useState<string | null>(null);
+
+  const isPhoneLandscape = viewport.w > viewport.h && viewport.h <= 540;
+  const isPhonePortrait = viewport.h > viewport.w && viewport.w < 820;
+
   const cursedCount = Object.values(records).filter((r) => r.isCursed).length;
   const showingPrologue = !prologueSeen || replayingPrologue;
   const isInScene =
     showingPrologue || activeChapter !== null || activeSide !== null || purifyingCurseVocab;
 
+  // Keep global audio playback rate synced with store
+  useEffect(() => {
+    setGlobalSpeechRate(speechRate);
+  }, [speechRate]);
+
   useEffect(() => {
     loadFullIeltsLexicon().catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+      document.removeEventListener('fullscreenchange', onFsChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -112,6 +151,58 @@ export default function App() {
     }
   }, [audioUnlocked, bgmEnabled, activeSide, activeChapter, tab]);
 
+  const cycleSpeechSpeed = useCallback(() => {
+    const idx = SPEED_OPTIONS.findIndex((s) => Math.abs(s - speechRate) < 0.03);
+    const next = SPEED_OPTIONS[(idx + 1) % SPEED_OPTIONS.length];
+    setSpeechRate(next);
+  }, [speechRate, setSpeechRate]);
+
+  const toggleLandscapeFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        try {
+          (screen.orientation as unknown as { unlock?: () => void })?.unlock?.();
+        } catch {
+          // ignore
+        }
+        return;
+      }
+
+      const root = document.documentElement as HTMLElement & {
+        webkitRequestFullscreen?: () => Promise<void>;
+      };
+      if (root.requestFullscreen) {
+        await root.requestFullscreen();
+      } else if (root.webkitRequestFullscreen) {
+        await root.webkitRequestFullscreen();
+      }
+
+      let locked = false;
+      try {
+        const ori = screen.orientation as unknown as { lock?: (m: string) => Promise<void> };
+        if (ori?.lock) {
+          await ori.lock('landscape');
+          locked = true;
+        }
+      } catch {
+        locked = false;
+      }
+
+      if (!locked && window.innerHeight > window.innerWidth) {
+        setLandscapeToast(
+          '📱 已请求全屏！如屏幕未自动旋转，请关闭手机「竖屏锁定」并将手机横过来拿，画面会自动进入掌机横屏模式！'
+        );
+        setTimeout(() => setLandscapeToast(null), 5500);
+      }
+    } catch {
+      setLandscapeToast(
+        '📱 当前浏览器限制自动横屏（如 iPhone Safari/微信）：请关闭手机控制中心的「竖屏锁定」并横握手机，界面会自动适配掌机横屏！'
+      );
+      setTimeout(() => setLandscapeToast(null), 6000);
+    }
+  }, []);
+
   const navItems: {
     key: NavTab;
     label: string;
@@ -132,6 +223,14 @@ export default function App() {
   ];
 
   const mobileDockItems = navItems.filter((i) => i.mobileDock);
+
+  const switchTab = (next: NavTab) => {
+    setActiveChapter(null);
+    setActiveSide(null);
+    setPurifyingCurseVocab(false);
+    setReplayingPrologue(false);
+    setTab(next);
+  };
 
   const renderMain = () => {
     if (showingPrologue) {
@@ -244,177 +343,303 @@ export default function App() {
     );
   };
 
+  const formattedSpeed = `${speechRate.toFixed(2).replace(/\.00$/, '.0')}x`;
+
   return (
-    <div className="min-h-screen bg-[#0B1120] text-slate-100 flex flex-col md:flex-row">
-      {/* Desktop Dark-Indigo RPG Sidebar */}
-      <aside className="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-slate-950/95 border-r border-amber-400/15 p-5 justify-between z-20 overflow-y-auto">
-        <div>
-          <div className="flex items-center gap-3 px-2 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 font-serif font-black flex items-center justify-center text-lg shadow-lg shadow-amber-500/20">
-              7.5
+    <div className="min-h-screen bg-[#0B1120] text-slate-100 flex flex-col lg:flex-row">
+      {/* 1. Desktop Full Sidebar (only >= 1024px and tall screens, never crowds phone landscape!) */}
+      {!isPhoneLandscape && (
+        <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-slate-950/95 border-r border-amber-400/15 p-5 justify-between z-20 overflow-y-auto">
+          <div>
+            <div className="flex items-center gap-3 px-2 mb-6">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 font-serif font-black flex items-center justify-center text-lg shadow-lg shadow-amber-500/20">
+                7.5
+              </div>
+              <div>
+                <div className="font-black text-white leading-tight tracking-tight">伦敦迷雾 90 天</div>
+                <div className="text-[11px] font-semibold text-amber-300/80">全科冒险 RPG 世界</div>
+              </div>
             </div>
-            <div>
-              <div className="font-black text-white leading-tight tracking-tight">伦敦迷雾 90 天</div>
-              <div className="text-[11px] font-semibold text-amber-300/80">全科冒险 RPG 世界</div>
+
+            <nav className="space-y-1">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = !isInScene && tab === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => switchTab(item.key)}
+                    className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                      isActive
+                        ? 'bg-amber-400/15 text-amber-300 border border-amber-400/35'
+                        : 'text-slate-400 hover:bg-slate-900 hover:text-white border border-transparent'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <Icon className="w-4 h-4" />
+                      {item.label}
+                    </span>
+                    {item.badge !== undefined && item.badge > 0 && (
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-red-600 text-white">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="mt-4 px-1">
+              <button
+                type="button"
+                onClick={() => setShowHeroModal(true)}
+                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-300 hover:text-amber-200 transition-colors"
+              >
+                <UserCog className="w-4 h-4 text-amber-400" />
+                切换少年/少女主角与声线
+              </button>
             </div>
           </div>
 
-          <nav className="space-y-1">
-            {navItems.map((item) => {
+          {/* Bottom Audio / Speed / BGM / Accent Controls */}
+          <div className="space-y-2.5 pt-4 mt-4 border-t border-slate-800/90">
+            {/* Global Speech Speed Selector */}
+            <div className="px-1 space-y-1">
+              <div className="flex items-center justify-between text-xs font-semibold">
+                <span className="text-slate-400 flex items-center gap-1.5">
+                  <Gauge className="w-3.5 h-3.5 text-sky-400" />
+                  英语语速
+                </span>
+                <span className="text-sky-300 font-black">{formattedSpeed}</span>
+              </div>
+              <div className="grid grid-cols-5 gap-1 rounded-lg bg-slate-900 border border-slate-800 p-0.5">
+                {SPEED_OPTIONS.map((spd) => (
+                  <button
+                    key={spd}
+                    type="button"
+                    onClick={() => setSpeechRate(spd)}
+                    className={`py-1 rounded-md text-[10px] font-bold transition-colors ${
+                      Math.abs(speechRate - spd) < 0.03
+                        ? 'bg-sky-400 text-slate-950 font-black'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {spd}x
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between text-xs font-semibold px-1">
+              <span className="text-slate-400">默认口音</span>
+              <div className="inline-flex rounded-lg bg-slate-900 border border-slate-800 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setAccent('uk')}
+                  className={`px-2 py-1 rounded-md transition-colors ${
+                    accent === 'uk' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-400'
+                  }`}
+                >
+                  UK
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAccent('au')}
+                  className={`px-2 py-1 rounded-md transition-colors ${
+                    accent === 'au' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-400'
+                  }`}
+                >
+                  AU
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setAudioUnlocked(true);
+                toggleBgm();
+              }}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300"
+            >
+              <span className="flex items-center gap-2">
+                <Music className={`w-4 h-4 ${bgmEnabled ? 'text-emerald-400' : 'text-slate-500'}`} />
+                伦敦配乐 BGM
+              </span>
+              <span className={bgmEnabled ? 'text-emerald-300 font-bold' : 'text-slate-500'}>
+                {bgmEnabled ? '开启' : '关闭'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleMute}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300"
+            >
+              <span className="flex items-center gap-2">
+                {muted ? <VolumeX className="w-4 h-4 text-slate-500" /> : <Volume2 className="w-4 h-4 text-amber-400" />}
+                战斗音效 SFX
+              </span>
+              <span>{muted ? '静音' : '开启'}</span>
+            </button>
+          </div>
+        </aside>
+      )}
+
+      {/* 2. Phone Handheld Console Slim Left Rail (auto-activates in Landscape on phones!) */}
+      {isPhoneLandscape && (
+        <aside className="fixed inset-y-0 left-0 w-16 bg-slate-950/96 border-r border-amber-400/25 z-40 flex flex-col items-center justify-between py-2 px-1 overflow-y-auto">
+          <div className="flex flex-col items-center gap-1 w-full">
+            {navItems.slice(0, 7).map((item) => {
               const Icon = item.icon;
               const isActive = !isInScene && tab === item.key;
               return (
                 <button
                   key={item.key}
                   type="button"
-                  onClick={() => {
-                    setActiveChapter(null);
-                    setActiveSide(null);
-                    setPurifyingCurseVocab(false);
-                    setReplayingPrologue(false);
-                    setTab(item.key);
-                  }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                  onClick={() => switchTab(item.key)}
+                  className={`w-full py-1.5 rounded-xl flex flex-col items-center justify-center text-[9px] font-bold transition-colors ${
                     isActive
-                      ? 'bg-amber-400/15 text-amber-300 border border-amber-400/35'
-                      : 'text-slate-400 hover:bg-slate-900 hover:text-white border border-transparent'
+                      ? 'bg-amber-400/20 text-amber-300 border border-amber-400/45'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  <span className="flex items-center gap-3">
-                    <Icon className="w-4 h-4" />
-                    {item.label}
-                  </span>
-                  {item.badge !== undefined && item.badge > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-red-600 text-white">
-                      {item.badge}
-                    </span>
-                  )}
+                  <Icon className="w-4 h-4" />
+                  <span className="mt-0.5 leading-none">{item.shortLabel}</span>
                 </button>
               );
             })}
-          </nav>
+          </div>
 
-          <div className="mt-4 px-1">
+          <div className="flex flex-col items-center gap-1.5 pt-2 border-t border-slate-800 w-full">
             <button
               type="button"
-              onClick={() => setShowHeroModal(true)}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-slate-300 hover:text-amber-200 transition-colors"
+              onClick={cycleSpeechSpeed}
+              className="w-full py-1.5 rounded-lg bg-slate-900 border border-sky-400/40 text-sky-300 text-[10px] font-black"
+              title="切换全局语速"
             >
-              <UserCog className="w-4 h-4 text-amber-400" />
-              切换少年/少女主角
+              {formattedSpeed}
+            </button>
+            <button
+              type="button"
+              onClick={toggleLandscapeFullscreen}
+              className="w-full py-1.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center"
+              title="全屏/退出全屏"
+            >
+              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
             </button>
           </div>
-        </div>
+        </aside>
+      )}
 
-        {/* Bottom Audio / BGM / Accent Controls */}
-        <div className="space-y-2 pt-4 mt-4 border-t border-slate-800/90">
-          <div className="flex items-center justify-between text-xs font-semibold px-1">
-            <span className="text-slate-400">默认口音</span>
-            <div className="inline-flex rounded-lg bg-slate-900 border border-slate-800 p-0.5">
-              <button
-                type="button"
-                onClick={() => setAccent('uk')}
-                className={`px-2 py-1 rounded-md transition-colors ${
-                  accent === 'uk' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-400'
-                }`}
-              >
-                UK
-              </button>
-              <button
-                type="button"
-                onClick={() => setAccent('au')}
-                className={`px-2 py-1 rounded-md transition-colors ${
-                  accent === 'au' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-400'
-                }`}
-              >
-                AU
-              </button>
+      {/* 3. Mobile Portrait / Tablet Top Bar */}
+      {!isPhoneLandscape && (
+        <header className="lg:hidden sticky top-0 z-30 bg-slate-950/92 backdrop-blur-md border-b border-amber-400/20 px-3 py-2 flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 font-serif font-black flex items-center justify-center text-xs shrink-0">
+              7.5
             </div>
+            <span className="font-black text-white text-xs sm:text-sm truncate">伦敦迷雾 90 天</span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setAudioUnlocked(true);
-              toggleBgm();
-            }}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300"
-          >
-            <span className="flex items-center gap-2">
-              <Music className={`w-4 h-4 ${bgmEnabled ? 'text-emerald-400' : 'text-slate-500'}`} />
-              伦敦配乐 BGM
-            </span>
-            <span className={bgmEnabled ? 'text-emerald-300 font-bold' : 'text-slate-500'}>
-              {bgmEnabled ? '开启' : '关闭'}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleMute}
-            className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-slate-300"
-          >
-            <span className="flex items-center gap-2">
-              {muted ? <VolumeX className="w-4 h-4 text-slate-500" /> : <Volume2 className="w-4 h-4 text-amber-400" />}
-              战斗音效 SFX
-            </span>
-            <span>{muted ? '静音' : '开启'}</span>
-          </button>
-        </div>
-      </aside>
-
-      {/* Mobile Top Bar */}
-      <header className="md:hidden sticky top-0 z-30 bg-slate-950/92 backdrop-blur-md border-b border-amber-400/20 px-3 py-2.5 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 font-serif font-black flex items-center justify-center text-sm">
-            7.5
-          </div>
-          <span className="font-black text-white text-sm">伦敦迷雾 90 天</span>
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-300 text-xs font-bold">
-            <Flame className="w-3.5 h-3.5 text-amber-400" />
-            {streak}
-          </span>
-          <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-300 text-xs font-bold">
-            <Coins className="w-3.5 h-3.5 text-amber-400" />
-            {coins}
-          </span>
-          {cursedCount > 0 && (
+          <div className="flex items-center gap-1.5 shrink-0">
+            {/* Global Speech Speed Quick Pill */}
             <button
               type="button"
-              onClick={() => setTab('curses')}
-              className="px-2 py-1 rounded-lg bg-red-600 text-white text-xs font-black"
+              onClick={cycleSpeechSpeed}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 border border-sky-400/45 text-sky-300 text-[11px] font-black active:scale-95"
+              title="点击调节英语语速"
             >
-              咒 {cursedCount}
+              <Gauge className="w-3.5 h-3.5" />
+              {formattedSpeed}
             </button>
-          )}
-          <button
-            type="button"
-            onClick={() => {
-              setAudioUnlocked(true);
-              toggleBgm();
-            }}
-            className={`p-1.5 rounded-lg border ${
-              bgmEnabled
-                ? 'bg-emerald-950/80 border-emerald-400/50 text-emerald-300'
-                : 'bg-slate-900 border-slate-700 text-slate-500'
-            }`}
-          >
-            <Music className="w-4 h-4" />
-          </button>
+
+            {/* 1-Tap Landscape Fullscreen Button */}
+            <button
+              type="button"
+              onClick={toggleLandscapeFullscreen}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 text-[11px] font-black active:scale-95"
+              title="切换横屏全屏掌机模式"
+            >
+              {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+              <span>横屏</span>
+            </button>
+
+            <span className="hidden xs:inline-flex items-center gap-0.5 px-1.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-300 text-[11px] font-bold">
+              <Flame className="w-3 h-3 text-amber-400" />
+              {streak}
+            </span>
+            <span className="inline-flex items-center gap-0.5 px-1.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-amber-300 text-[11px] font-bold">
+              <Coins className="w-3 h-3 text-amber-400" />
+              {coins}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setAudioUnlocked(true);
+                toggleBgm();
+              }}
+              className={`p-1.5 rounded-lg border ${
+                bgmEnabled
+                  ? 'bg-emerald-950/80 border-emerald-400/50 text-emerald-300'
+                  : 'bg-slate-900 border-slate-700 text-slate-500'
+              }`}
+            >
+              <Music className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </header>
+      )}
+
+      {/* Portrait Mobile Friendly Landscape Invitation Banner */}
+      {isPhonePortrait && !dismissPortraitTip && (
+        <div className="lg:hidden bg-gradient-to-r from-amber-500/20 via-indigo-950 to-sky-500/20 border-b border-amber-400/35 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 text-amber-100 font-bold min-w-0">
+            <Smartphone className="w-4 h-4 text-amber-400 rotate-90 shrink-0" />
+            <span className="truncate">横屏畅玩 2D 跑图与剧情画面更爽！</span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={toggleLandscapeFullscreen}
+              className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px]"
+            >
+              一键横屏全屏
+            </button>
+            <button
+              type="button"
+              onClick={() => setDismissPortraitTip(true)}
+              className="p-1 text-slate-400 hover:text-white"
+              aria-label="关闭提示"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
-      </header>
+      )}
+
+      {/* Landscape Guidance Toast (for browsers like iPhone Safari that require physical phone tilt) */}
+      {landscapeToast && (
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md rounded-2xl bg-slate-950/95 border-2 border-amber-400/75 px-4 py-3 text-xs sm:text-sm font-bold text-amber-100 shadow-2xl text-center">
+          {landscapeToast}
+        </div>
+      )}
 
       {/* Main Content Stage */}
-      <main className="flex-1 md:ml-64 px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 md:pb-10 max-w-6xl w-full mx-auto">
+      <main
+        className={`flex-1 w-full mx-auto ${
+          isPhoneLandscape
+            ? 'pl-16 pr-2 py-2 max-w-none'
+            : 'lg:ml-64 px-3 sm:px-6 lg:px-8 py-3 sm:py-6 pb-24 lg:pb-10 max-w-6xl'
+        }`}
+      >
         {renderMain()}
       </main>
 
-      {/* Mobile Bottom Dock (5 Core Worlds) */}
-      {!isInScene && (
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-amber-400/20 px-1.5 pt-1.5 safe-bottom grid grid-cols-5">
+      {/* Mobile Portrait Bottom Dock (5 Core Worlds) */}
+      {!isInScene && !isPhoneLandscape && (
+        <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/95 backdrop-blur-md border-t border-amber-400/20 px-1.5 pt-1.5 safe-bottom grid grid-cols-5">
           {mobileDockItems.map((item) => {
             const Icon = item.icon;
             const isActive = tab === item.key;
@@ -422,7 +647,7 @@ export default function App() {
               <button
                 key={item.key}
                 type="button"
-                onClick={() => setTab(item.key)}
+                onClick={() => switchTab(item.key)}
                 className={`relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition-colors ${
                   isActive ? 'text-amber-300' : 'text-slate-400'
                 }`}

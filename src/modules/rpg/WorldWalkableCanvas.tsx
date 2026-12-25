@@ -671,7 +671,7 @@ export function WorldWalkableCanvas({
   return (
     <div className="space-y-3">
       <div className="relative rounded-3xl overflow-hidden border-2 border-amber-400/40 shadow-2xl bg-slate-950 select-none">
-        <div className="relative w-full aspect-[16/10] sm:aspect-[16/9]">
+        <div className="map-stage-box relative w-full aspect-[16/10] sm:aspect-[16/9]">
           <canvas
             ref={canvasRef}
             width={WORLD_W}

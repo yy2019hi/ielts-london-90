@@ -659,7 +659,7 @@ export function WildernessWordMap({ onOpenLexicon }: WildernessWordMapProps = {}
 
       {/* 60FPS Walkable 4-Biome Wilderness Canvas */}
       <div className="relative rounded-3xl overflow-hidden border-2 border-emerald-400/35 shadow-2xl bg-slate-950 select-none">
-        <div className="relative w-full aspect-[16/10] sm:aspect-[16/9]">
+        <div className="map-stage-box relative w-full aspect-[16/10] sm:aspect-[16/9]">
           <canvas
             ref={canvasRef}
             width={WORLD_W}
